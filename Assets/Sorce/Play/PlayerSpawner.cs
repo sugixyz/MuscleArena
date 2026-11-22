@@ -7,6 +7,8 @@ public class PlayerSpawner : MonoBehaviour
     [SerializeField] private GameObject playerPrefab;
     [Header("プレイヤーのスポーン位置")]
     [SerializeField] private Vector3[] spawnPoints;
+    [Header("プレイヤーのカメラの参照")]
+    [SerializeField] private GameObject[] cameras;
     [Header("プレイヤーの数")]
     [SerializeField] private int playerCount = 2;
     [Header("プレイヤーの初期アクションマップ")]
@@ -51,16 +53,28 @@ public class PlayerSpawner : MonoBehaviour
         GameObject player = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
         // プレイヤーの名前を設定
         player.name = $"Player{id}";
-        //プレイヤーのIDを設定
+        //プレイヤーのID、カメラを設定
         Player pl = player.GetComponent<Player>();
-        if(pl != null)pl.playerId_ = id;
+        if (pl != null)
+        {
+            pl.playerId_ = id;
+            pl.cameraTransform = cameras[id - 1].transform;
+        }
 
         // プレイヤーの入力デバイスを設定
         PlayerInput playerInput = player.GetComponent<PlayerInput>();
         if(playerInput != null)
         {
-            // プレイヤーのデバイス・コントロールスキームを設定
-            playerInput.SwitchCurrentControlScheme(controlScheme, device);
+            if (controlScheme == "Keyboard&Mouse")
+            {
+                // プレイヤーのデバイス・コントロールスキームを設定
+                playerInput.SwitchCurrentControlScheme(controlScheme, device, Mouse.current);
+            }
+            else
+            {
+                // プレイヤーのデバイス・コントロールスキームを設定
+                playerInput.SwitchCurrentControlScheme(controlScheme, device);
+            }
             // プレイヤーの初期アクションマップを設定
             playerInput.SwitchCurrentActionMap(initialActionMap);
         }

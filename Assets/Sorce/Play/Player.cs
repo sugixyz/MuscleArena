@@ -14,6 +14,8 @@ public class Player : MonoBehaviour
     [SerializeField] private PlayerBattleController battleController_;
     [Header("移動速度")]
     [SerializeField] private float MOVE_SPEED = 1.0f;
+    [Header("回転速度")]
+    [SerializeField] private float ROTATE_SPEED = 10.0f;
 
     //プレイヤーID
     public int playerId_ { get; set; }
@@ -27,6 +29,8 @@ public class Player : MonoBehaviour
     private Rigidbody rb_;
     //プレイヤーのモード
     private PlayerMode playerMode_;
+    //カメラの座標の参照
+    public Transform cameraTransform { get; set; }
 
     private void Start()
     {
@@ -49,19 +53,15 @@ public class Player : MonoBehaviour
             case PlayerMode.BATTLE:
                 break;
         }
-        Training(input);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"OnTriggerEnter 発火: {other.name}");
-
-        TrainingTool tool = other.gameObject.GetComponentInParent<TrainingTool>();
+        //TrainingTool tool = other.gameObject.GetComponentInParent<TrainingTool>();
+        TrainingTool tool = other.gameObject.GetComponent<TrainingTool>();
         if (tool == null) return;
 
         trainingTool_ = tool;
-
-        Debug.Log("筋トレ器具を登録");
     }
 
     private void OnTriggerExit(Collider other)
@@ -73,13 +73,33 @@ public class Player : MonoBehaviour
     {
         Vector2 move = input.move_;
         //もし入力ベクトルが0ベクトルなら抜ける
-        if (move == Vector2.zero) return;
+        if (move == Vector2.zero)
+        {
+            rb_.linearVelocity = Vector3.zero;
+            return;
+        }
 
-        Vector3 forward = transform.forward;
-        //プレイヤーの前方ベクトルと入力ベクトルから移動方向を計算
-        Vector3 moveDirection = (forward * move.x + forward * move.y).normalized;
-        //速度分移動方向に移動
-        transform.position = moveDirection * MOVE_SPEED * Time.deltaTime;
+        //水平面基準の前方ベクトル
+        Vector3 forward = cameraTransform.forward;
+        forward.y = 0.0f;
+        forward.Normalize();
+
+        //す平面基準の右方向ベクトルを作る
+        Vector3 right = cameraTransform.right;
+        right.y = 0.0f;
+        right.Normalize();
+
+        //方向ベクトルを作る
+        Vector3 moveDirection = (right * move.x + forward * move.y);
+
+        //入力方向を向くクォータニオン作成
+        Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
+
+        //現在の向きから目標へスムーズに回転
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, ROTATE_SPEED * Time.deltaTime);
+
+        //Rigidbodyに速度を設定
+        rb_.linearVelocity = moveDirection * MOVE_SPEED;
     }
 
     private void Training(PlayerInputData input)
@@ -98,6 +118,7 @@ public class Player : MonoBehaviour
         trainingTool_.ExecuteTraining(ref data);
         trainingData_ = data;
 
+        Debug.Log("筋トレ!!");
         Debug.Log($"攻撃力：{trainingData_.attackPowerCount}");
         Debug.Log($"攻撃速度：{trainingData_.attackSpeedCount}");
         Debug.Log($"移動速度：{trainingData_.moveSpeedCount}");
