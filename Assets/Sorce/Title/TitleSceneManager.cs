@@ -1,12 +1,9 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 public class TitleSceneManager : MonoBehaviour
 {
-    [Header("次のシーン名")]
-    [SerializeField] private string nextSceneName = "PlayScene";
     [Header("任意のキーでスタートを許可するかどうか")]
     [SerializeField] private bool allowAnyKetyStart = true;
 
@@ -44,11 +41,6 @@ public class TitleSceneManager : MonoBehaviour
     {
         if (isTransitioning) return;
         isTransitioning = true;
-        TransitionToNextScene();
-    }
-
-    public void TransitionToNextScene()
-    {
-        SceneManager.LoadScene(nextSceneName);
+        GameFlowManager.Instance.NextPhase();
     }
 }
