@@ -11,16 +11,10 @@ public class PhaseTimer : MonoBehaviour
     public bool isRunning_ {  get; private set; }
     private bool hasFinished_;
 
-    private void Awake()
-    {
-        DontDestroyOnLoad(gameObject);
-    }
-
     private void Update()
     {
         if (!isRunning_) return;
         if (hasFinished_) return;
-
 
         remainingTime_ -= Time.deltaTime;
         if(remainingTime_ <= 0.0f)
@@ -29,6 +23,8 @@ public class PhaseTimer : MonoBehaviour
             isRunning_ = false;
             hasFinished_ = true;
             OnTimerFinished?.Invoke();
+
+            Debug.Log("指定時間経過");
         }
     }
 
@@ -37,6 +33,8 @@ public class PhaseTimer : MonoBehaviour
         remainingTime_ = Mathf.Max(0.0f, seconds);
         hasFinished_ = false;
         isRunning_ = true;
+
+        Debug.Log("タイマースタート");
     }
 
     public void StopTimer()

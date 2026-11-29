@@ -1,12 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public enum PlayerMode
-{
-    GYM,
-    BATTLE
-};
-
 public class Player : MonoBehaviour
 {
     [Header("各コントローラー")]
@@ -31,6 +25,8 @@ public class Player : MonoBehaviour
     private PlayerMode playerMode_;
     //カメラの座標の参照
     public Transform cameraTransform { get; set; }
+    //カメラ
+    private Camera tpsCamera_;
 
     private void Start()
     {
@@ -38,6 +34,9 @@ public class Player : MonoBehaviour
         SwitchMode(playerMode_);
 
         rb_ = GetComponent<Rigidbody>();
+
+        tpsCamera_ = GetComponent<Camera>();
+        tpsCamera_.enabled = false;
     }
 
     private void Update()
@@ -129,17 +128,23 @@ public class Player : MonoBehaviour
 
     private void ChangeGymMode()
     {
+        //ジム用のコントローラーの有効化
         gymController_.enabled = true;
         battleController_.enabled = false;
         controller_ = gymController_;
+
+        playerMode_ = PlayerMode.GYM;
         return;
     }
 
     private void ChangeBattleMode()
     {
+        //戦闘用のコントローラーの有効化
         gymController_.enabled = false;
         battleController_.enabled = true;
         controller_ = battleController_;
+
+        playerMode_ = PlayerMode.BATTLE;
         return;
     }
 
