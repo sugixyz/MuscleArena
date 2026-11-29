@@ -7,8 +7,8 @@ public class PlayerSpawner : MonoBehaviour
     [SerializeField] private GameObject playerPrefab;
     [Header("プレイヤーのスポーン位置")]
     [SerializeField] private Vector3[] spawnPoints;
-    [Header("プレイヤーのカメラの参照")]
-    [SerializeField] private GameObject[] cameras;
+    [Header("プレイヤーのTPSカメラ")]
+    [SerializeField] private TpsCameraController[] tpsCameras;
     [Header("プレイヤーの数")]
     [SerializeField] private int playerCount = 2;
     [Header("プレイヤーの初期アクションマップ")]
@@ -58,7 +58,7 @@ public class PlayerSpawner : MonoBehaviour
         if (pl != null)
         {
             pl.playerId_ = id;
-            pl.cameraTransform = cameras[id - 1].transform;
+            tpsCameras[id - 1].SetTarget(pl.transform);
         }
 
         // プレイヤーの入力デバイスを設定

@@ -23,10 +23,6 @@ public class Player : MonoBehaviour
     private Rigidbody rb_;
     //プレイヤーのモード
     private PlayerMode playerMode_;
-    //カメラの座標の参照
-    public Transform cameraTransform { get; set; }
-    //カメラ
-    private Camera tpsCamera_;
 
     private void Start()
     {
@@ -35,18 +31,18 @@ public class Player : MonoBehaviour
 
         rb_ = GetComponent<Rigidbody>();
 
-        tpsCamera_ = GetComponent<Camera>();
-        tpsCamera_.enabled = false;
+
+        GameEventManager.Instance.OnSpawnPlayer.Invoke(this);
     }
 
     private void Update()
     {
         PlayerInputData input = controller_.currentInput_;
-        Move(input);
 
         switch (playerMode_)
         {
             case PlayerMode.GYM:
+                MoveInGym(input);
                 Training(input);
                 break;
             case PlayerMode.BATTLE:
@@ -56,7 +52,6 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        //TrainingTool tool = other.gameObject.GetComponentInParent<TrainingTool>();
         TrainingTool tool = other.gameObject.GetComponent<TrainingTool>();
         if (tool == null) return;
 
@@ -68,7 +63,7 @@ public class Player : MonoBehaviour
         trainingTool_ = null;
     }
 
-    private void Move(PlayerInputData input)
+    private void MoveInGym(PlayerInputData input)
     {
         Vector2 move = input.move_;
         //もし入力ベクトルが0ベクトルなら抜ける
@@ -79,12 +74,12 @@ public class Player : MonoBehaviour
         }
 
         //水平面基準の前方ベクトル
-        Vector3 forward = cameraTransform.forward;
+        Vector3 forward = Vector3.forward;
         forward.y = 0.0f;
         forward.Normalize();
 
         //す平面基準の右方向ベクトルを作る
-        Vector3 right = cameraTransform.right;
+        Vector3 right = Vector3.right;
         right.y = 0.0f;
         right.Normalize();
 

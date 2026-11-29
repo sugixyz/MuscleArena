@@ -1,16 +1,22 @@
+using System;
 using UnityEngine;
 
 public class GameEventManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public static GameEventManager Instance { get; private set; }
 
-    // Update is called once per frame
-    void Update()
+    //プレイヤー生成時に呼ばれるイベント
+    public Action<Player> OnSpawnPlayer;
+
+    private void Awake()
     {
-        
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 }
