@@ -53,7 +53,7 @@ public class PlayerSpawner : MonoBehaviour
         GameObject player = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
         // プレイヤーの名前を設定
         player.name = $"Player{id}";
-        //プレイヤーのID、カメラを設定
+        //プレイヤーの設定
         Player pl = player.GetComponent<Player>();
         if (pl != null)
         {
@@ -77,6 +77,8 @@ public class PlayerSpawner : MonoBehaviour
             }
             // プレイヤーの初期アクションマップを設定
             playerInput.SwitchCurrentActionMap(initialActionMap);
+            pl.playerinput_ = playerInput;
+            pl.controlScheme_ = controlScheme;
         }
     }
 }

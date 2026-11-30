@@ -258,6 +258,19 @@ MonoBehaviour:
   battleController_: {fileID: 6000586809886755980}
   MOVE_SPEED: 5
   ROTATE_SPEED: 10
+  STICK_SENSITIVITY: 180
+  MOUSE_SENSITIVITY: 0.15
+  JUMP_FORCE: 10
+  playerId_: 0
+  trainingData_:
+    attackPowerCount: 0
+    attackSpeedCount: 0
+    moveSpeedCount: 0
+    jumpForceCount: 0
+    hpCount: 0
+  battleStatus_: 0
+  playerinput_: {fileID: 0}
+  controlScheme_: 
 --- !u!114 &53531643486049524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317,13 +330,13 @@ MonoBehaviour:
     m_ActionName: 'Gym/Interact[/XInputControllerWindows/buttonSouth,/Mouse/leftButton]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5458981897611899255}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 6000586809886755980}
+        m_TargetAssemblyTypeName: PlayerBattleController, Assembly-CSharp
+        m_MethodName: OnMove
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -333,13 +346,13 @@ MonoBehaviour:
     m_ActionName: 'Battle/Move[/XInputControllerWindows/leftStick,/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5458981897611899255}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 6000586809886755980}
+        m_TargetAssemblyTypeName: PlayerBattleController, Assembly-CSharp
+        m_MethodName: OnAttack
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -349,13 +362,13 @@ MonoBehaviour:
     m_ActionName: 'Battle/Attack[/XInputControllerWindows/buttonSouth,/Mouse/leftButton]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5458981897611899255}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 6000586809886755980}
+        m_TargetAssemblyTypeName: PlayerBattleController, Assembly-CSharp
+        m_MethodName: OnJump
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -363,6 +376,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 095bb7b0-c4ad-4bab-a3b0-af4847bdaeb4
     m_ActionName: 'Battle/Jump[/XInputControllerWindows/buttonEast,/Keyboard/space]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6000586809886755980}
+        m_TargetAssemblyTypeName: PlayerBattleController, Assembly-CSharp
+        m_MethodName: OnRotate
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: e5672aad-afed-4f3c-b421-c02623e32701
+    m_ActionName: 'Battle/Rotate[/Mouse/delta]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Gym
