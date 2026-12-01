@@ -218,6 +218,7 @@ GameObject:
   - component: {fileID: 8189219322965869903}
   - component: {fileID: -244637409325648788}
   - component: {fileID: 6000586809886755980}
+  - component: {fileID: 3582582450757866278}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -256,11 +257,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   gymController_: {fileID: -244637409325648788}
   battleController_: {fileID: 6000586809886755980}
-  MOVE_SPEED: 5
   ROTATE_SPEED: 10
   STICK_SENSITIVITY: 180
   MOUSE_SENSITIVITY: 0.15
+  MOVE_SPEED: 5
   JUMP_FORCE: 10
+  ATTACK_POWER: 10
+  ATTACK_SPEED: 1
   playerId_: 0
   trainingData_:
     attackPowerCount: 0
@@ -268,7 +271,12 @@ MonoBehaviour:
     moveSpeedCount: 0
     jumpForceCount: 0
     hpCount: 0
-  battleStatus_: 0
+  battleStatus_:
+    attackPower: 0
+    attackSpeed: 0
+    moveSpeed: 0
+    jumpForce: 0
+    hp: 0
   playerinput_: {fileID: 0}
   controlScheme_: 
 --- !u!114 &53531643486049524
@@ -448,3 +456,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bb2b2a614849764287dd7d21464316d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBattleController
+--- !u!114 &3582582450757866278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5458981897611899255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32765d4e2122a14f9465a5de4743f38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  BASE_HP: 100

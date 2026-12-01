@@ -7,24 +7,31 @@ public class Player : MonoBehaviour
     [Header("各コントローラー")]
     [SerializeField] private PlayerGymController gymController_;
     [SerializeField] private PlayerBattleController battleController_;
-    [Header("移動速度")]
-    [SerializeField] private float MOVE_SPEED = 1.0f;
+
     [Header("回転速度")]
     [SerializeField] private float ROTATE_SPEED = 10.0f;
     [Header("回転感度")]
     [SerializeField] private float STICK_SENSITIVITY = 180.0f;  //度/秒
     [SerializeField] private float MOUSE_SENSITIVITY = 0.15f;   //度/px
-    [Header("ジャンプ力")]
+
+    [Header("基礎移動速度")]
+    [SerializeField] private float MOVE_SPEED = 1.0f;
+    [Header("基礎ジャンプ力")]
     [SerializeField] private float JUMP_FORCE = 6.0f;
+    [Header("基礎攻撃力")]
+    [SerializeField] private int ATTACK_POWER = 10;
+    [Header("基礎攻撃速度")]
+    [SerializeField] private float ATTACK_SPEED = 1.0f;
+
 
     //プレイヤーID
     public int playerId_;
     //トレーニングデータ
-    public TrainingParamData trainingData_;
+    public TrainingParamData trainingData_ = new();
     //現在使える筋トレ器具
     public TrainingTool trainingTool_ { get; private set; }
     //戦闘データ
-    public BatteryStatus battleStatus_;
+    public BattleStatus battleStatus_ = new();
     //現在アクティブなコントローラー
     public PlayerController controller_ { get; private set; }
     //プリレイヤーのリジッドボディ
@@ -35,12 +42,17 @@ public class Player : MonoBehaviour
     public PlayerInput playerinput_;
     //プレイヤーのスキーム
     public string controlScheme_;
+    //地面に触れているかどうか
+    private bool isGrounded_ = true;
+    //体力
+    private Health health_;
 
     private void Start()
     {
         SwitchMode(PlayerMode.GYM);
 
         rb_ = GetComponent<Rigidbody>();
+        health_ = GetComponent<Health>();
 
         GameEventManager.Instance.OnSpawnPlayer.Invoke(this);
     }
@@ -75,6 +87,26 @@ public class Player : MonoBehaviour
     private void OnTriggerExit(Collider other)
     {
         trainingTool_ = null;
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        //法線の向きが上方向に近い場合は地面に触れているとみなす
+        foreach(ContactPoint contact in collision.contacts)
+        {
+            if(contact.normal.y > 0.5f)
+            {
+                isGrounded_ = true;
+                return;
+            }
+        }
+
+        isGrounded_ = false;
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        isGrounded_ = false;
     }
 
     private void MoveInGym(PlayerInputData input)
@@ -136,7 +168,7 @@ public class Player : MonoBehaviour
         Vector3 moveDirection = (right * move.x + forward * move.y);
 
         //Rigidbodyに速度を設定
-        vel = moveDirection * MOVE_SPEED;
+        vel = moveDirection * MOVE_SPEED * battleStatus_.moveSpeed;
         vel.y = rb_.linearVelocity.y;
         rb_.linearVelocity = vel;
     }
@@ -154,6 +186,7 @@ public class Player : MonoBehaviour
         else
         {
             deltaAngle = raw * STICK_SENSITIVITY * Time.deltaTime;
+            Debug.Log($"{controlScheme_}");
         }
 
         transform.Rotate(Vector3.up, deltaAngle.x, Space.World);
@@ -171,7 +204,7 @@ public class Player : MonoBehaviour
         }
 
         input.interact--;
-        var data = trainingData_;
+        TrainingParamData data = trainingData_;
         trainingTool_.ExecuteTraining(ref data);
         trainingData_ = data;
 
@@ -196,13 +229,25 @@ public class Player : MonoBehaviour
     {
         //もしジャンプが押されていなければ抜ける
         if (!input.isJump) return;
+        //もし地面に触れていなければ抜ける
+        if (!isGrounded_)
+        {
+            input.isJump = false;
+            return;
+        }
 
         Debug.Log("ジャンプ実行");
 
         input.isJump = false;
         Vector3 vel = rb_.linearVelocity;
-        vel.y = JUMP_FORCE;
+        vel.y = JUMP_FORCE * battleStatus_.jumpForce;
         rb_.linearVelocity = vel;
+    }
+
+    private void UpdateHealth()
+    {
+        int maxHp = health_.maxHp + trainingData_.hpCount;
+        health_.SetMaxHp(maxHp);
     }
 
     private void ChangeGymMode()
@@ -223,9 +268,13 @@ public class Player : MonoBehaviour
         battleController_.enabled = true;
         controller_ = battleController_;
 
-        //コントロールスキームの変更
-        controlScheme_ = "Battle";
-        playerinput_.SwitchCurrentActionMap(controlScheme_);
+        //アクションマップの切り替え
+        playerinput_.SwitchCurrentActionMap("Battle");
+
+        //戦闘用ステータスを計算
+        battleStatus_.CalculateBattleStatus(trainingData_);
+        //体力を更新
+        UpdateHealth();
 
         playerMode_ = PlayerMode.BATTLE;
         return;
