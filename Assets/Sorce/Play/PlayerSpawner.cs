@@ -14,6 +14,8 @@ public class PlayerSpawner : MonoBehaviour
     [Header("プレイヤーの初期アクションマップ")]
     [SerializeField] private string initialActionMap = "Gym";
 
+    [SerializeField] private PlayerModelSpawner playerModelSpawner;
+
     private void Start()
     {
         int playerIndex = 1;
@@ -51,6 +53,8 @@ public class PlayerSpawner : MonoBehaviour
         Vector3 spawnPosition = spawnPoints[id - 1];
         // プレイヤーをスポーン
         GameObject player = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
+        // プレイヤーのモデルを設定
+        player.GetComponent<PlayerModelSpawner>().ApplyModel(id - 1);
         // プレイヤーの名前を設定
         player.name = $"Player{id}";
         //プレイヤーの設定
@@ -58,6 +62,7 @@ public class PlayerSpawner : MonoBehaviour
         if (pl != null)
         {
             pl.playerId_ = id;
+            pl.cameraController_ = tpsCameras[id - 1];
             tpsCameras[id - 1].SetTarget(pl.transform);
         }
 

@@ -46,6 +46,8 @@ public class Player : MonoBehaviour
     private bool isGrounded_ = true;
     //体力
     private Health health_;
+    //プレイヤーのカメラ
+    public TpsCameraController cameraController_;
 
     private void Start()
     {
@@ -190,6 +192,7 @@ public class Player : MonoBehaviour
         }
 
         transform.Rotate(Vector3.up, deltaAngle.x, Space.World);
+        cameraController_.AddPitch(-deltaAngle.y);
     }
 
     private void Training(PlayerInputData input)

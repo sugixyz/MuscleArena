@@ -9,21 +9,35 @@ public class TpsCameraController   : MonoBehaviour
     [Header("追跡スピード")]
     [SerializeField] private float smoothSpeed_ = 12.0f;
 
+    [Header("上下回転（X軸）設定")]
+    [SerializeField] private float pitchSpeed_ = 120.0f;
+    [SerializeField] private float minPitch_ = -30.0f;
+    [SerializeField] private float maxPitch_ = 60.0f;
+
     //追跡対象
     private Transform followTarget_;
+    private float pitch_ = 10.0f;
 
     public void SetTarget(Transform target)
     {
         followTarget_ = target;
     }
 
+    public void AddPitch(float verticalInput)
+    {
+        pitch_ += verticalInput * pitchSpeed_ * Time.deltaTime;
+        pitch_ = Mathf.Clamp(pitch_, minPitch_, maxPitch_);
+    }
+
     private void LateUpdate()
     {
         if (followTarget_ == null) return;
 
+        float yawAngle = followTarget_.eulerAngles.y;
+
         //ターゲットの後ろに移動
-        Quaternion yaw = Quaternion.Euler(0.0f, followTarget_.eulerAngles.y, 0.0f);
-        Vector3 desiredPos = followTarget_.position + yaw * offset_;
+        Quaternion orbitRotation = Quaternion.Euler(pitch_, yawAngle, 0.0f);
+        Vector3 desiredPos = followTarget_.position + orbitRotation * offset_;
 
         transform.position = Vector3.Lerp(
             transform.position,
