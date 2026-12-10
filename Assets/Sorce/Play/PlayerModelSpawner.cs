@@ -1,12 +1,21 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Assemblies;
 
 public class PlayerModelSpawner : MonoBehaviour
 {
     [SerializeField] private Transform modelRoot_;
     [SerializeField] private GameObject[] playerModelPrefab_;
+    [SerializeField] private Animator targetAnimator_;
 
-    private GameObject currenModelInstance_;
+    private GameObject currentModelInstance_;
+
+    private void Awake()
+    {
+        if(targetAnimator_ == null)
+        {
+            targetAnimator_ = GetComponent<Animator>();
+        }
+    }
 
     public void ApplyModel(int playerId)
     {
@@ -14,10 +23,10 @@ public class PlayerModelSpawner : MonoBehaviour
         if (playerModelPrefab_ == null) return;
         if(playerModelPrefab_.Length == 0) return;
 
-        //���łɃ��f��������Ȃ�폜
-        if (currenModelInstance_ != null)
+        //すでにモデルがあるなら削除
+        if (currentModelInstance_ != null)
         {
-            Destroy(currenModelInstance_);
+            Destroy(currentModelInstance_);
         }
 
         if (playerId < 0 || playerId >= playerModelPrefab_.Length)
@@ -25,8 +34,19 @@ public class PlayerModelSpawner : MonoBehaviour
             Debug.LogError($"Invalid playerId: {playerId}");
             return;
         }
-        currenModelInstance_ = Instantiate(playerModelPrefab_[playerId], modelRoot_);
-        currenModelInstance_.transform.localPosition = Vector3.zero;
-        currenModelInstance_.transform.localRotation = Quaternion.identity;
+        currentModelInstance_ = Instantiate(playerModelPrefab_[playerId], modelRoot_);
+        currentModelInstance_.transform.localPosition = Vector3.zero;
+        currentModelInstance_.transform.localRotation = Quaternion.identity;
+
+        //生成されたモデル側のAvatarを親Animatorに反映
+        if(targetAnimator_ != null)
+        {
+            Animator animator = currentModelInstance_.GetComponent<Animator>();
+            if(animator != null)
+            {
+                targetAnimator_.avatar = animator.avatar;
+                animator.enabled = false; //モデル側のAnimatorは無効化
+            }
+        }
     }
 }

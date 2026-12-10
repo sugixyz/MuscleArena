@@ -1,53 +1,58 @@
-using Unity.VisualScripting;
+ï»¿using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    [Header("ŠeƒRƒ“ƒgƒ[ƒ‰[")]
+    [Header("å„ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼")]
     [SerializeField] private PlayerGymController gymController_;
     [SerializeField] private PlayerBattleController battleController_;
 
-    [Header("‰ñ“]‘¬“x")]
+    [Header("å›è»¢é€Ÿåº¦")]
     [SerializeField] private float ROTATE_SPEED = 10.0f;
-    [Header("‰ñ“]Š´“x")]
-    [SerializeField] private float STICK_SENSITIVITY = 180.0f;  //“x/•b
-    [SerializeField] private float MOUSE_SENSITIVITY = 0.15f;   //“x/px
+    [Header("å›è»¢æ„Ÿåº¦")]
+    [SerializeField] private float STICK_SENSITIVITY = 180.0f;  //åº¦/ç§’
+    [SerializeField] private float MOUSE_SENSITIVITY = 0.15f;   //åº¦/px
 
-    [Header("Šî‘bˆÚ“®‘¬“x")]
+    [Header("åŸºç¤ç§»å‹•é€Ÿåº¦")]
     [SerializeField] private float MOVE_SPEED = 1.0f;
-    [Header("Šî‘bƒWƒƒƒ“ƒv—Í")]
+    [Header("åŸºç¤ã‚¸ãƒ£ãƒ³ãƒ—åŠ›")]
     [SerializeField] private float JUMP_FORCE = 6.0f;
-    [Header("Šî‘bUŒ‚—Í")]
+    [Header("åŸºç¤æ”»æ’ƒåŠ›")]
     [SerializeField] private int ATTACK_POWER = 10;
-    [Header("Šî‘bUŒ‚‘¬“x")]
+    [Header("åŸºç¤æ”»æ’ƒé€Ÿåº¦")]
     [SerializeField] private float ATTACK_SPEED = 1.0f;
 
+    [Header("å„æˆ¦é—˜ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã®æœ€ä½å€¤")]
+    [SerializeField] private BattleStatus MIN_BATTLE_STATUS;
 
-    //ƒvƒŒƒCƒ„[ID
+
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ID
     public int playerId_;
-    //ƒgƒŒ[ƒjƒ“ƒOƒf[ƒ^
+    //ãƒˆãƒ¬ãƒ¼ãƒ‹ãƒ³ã‚°ãƒ‡ãƒ¼ã‚¿
     public TrainingParamData trainingData_ = new();
-    //Œ»İg‚¦‚é‹ØƒgƒŒŠí‹ï
+    //ç¾åœ¨ä½¿ãˆã‚‹ç­‹ãƒˆãƒ¬å™¨å…·
     public TrainingTool trainingTool_ { get; private set; }
-    //í“¬ƒf[ƒ^
+    //æˆ¦é—˜ãƒ‡ãƒ¼ã‚¿
     public BattleStatus battleStatus_ = new();
-    //Œ»İƒAƒNƒeƒBƒu‚ÈƒRƒ“ƒgƒ[ƒ‰[
+    //ç¾åœ¨ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼
     public PlayerController controller_ { get; private set; }
-    //ƒvƒŠƒŒƒCƒ„[‚ÌƒŠƒWƒbƒhƒ{ƒfƒB
+    //ãƒ—ãƒªãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒªã‚¸ãƒƒãƒ‰ãƒœãƒ‡ã‚£
     private Rigidbody rb_;
-    //ƒvƒŒƒCƒ„[‚Ìƒ‚[ƒh
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ¢ãƒ¼ãƒ‰
     private PlayerMode playerMode_;
-    //ƒvƒŒƒCƒ„[ƒCƒ“ƒvƒbƒg
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¤ãƒ³ãƒ—ãƒƒãƒˆ
     public PlayerInput playerinput_;
-    //ƒvƒŒƒCƒ„[‚ÌƒXƒL[ƒ€
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ã‚­ãƒ¼ãƒ 
     public string controlScheme_;
-    //’n–Ê‚ÉG‚ê‚Ä‚¢‚é‚©‚Ç‚¤‚©
+    //åœ°é¢ã«è§¦ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹
     private bool isGrounded_ = true;
-    //‘Ì—Í
+    //ä½“åŠ›
     private Health health_;
-    //ƒvƒŒƒCƒ„[‚ÌƒJƒƒ‰
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚«ãƒ¡ãƒ©
     public TpsCameraController cameraController_;
+    //æ”»æ’ƒä¸­ã‹ã©ã†ã‹ã®ãƒ•ãƒ©ã‚°
+    private bool isAttacking_ = false;
 
     private void Start()
     {
@@ -93,10 +98,10 @@ public class Player : MonoBehaviour
 
     private void OnCollisionStay(Collision collision)
     {
-        //–@ü‚ÌŒü‚«‚ªã•ûŒü‚É‹ß‚¢ê‡‚Í’n–Ê‚ÉG‚ê‚Ä‚¢‚é‚Æ‚İ‚È‚·
-        foreach(ContactPoint contact in collision.contacts)
+        //æ³•ç·šã®å‘ããŒä¸Šæ–¹å‘ã«è¿‘ã„å ´åˆã¯åœ°é¢ã«è§¦ã‚Œã¦ã„ã‚‹ã¨ã¿ãªã™
+        foreach (ContactPoint contact in collision.contacts)
         {
-            if(contact.normal.y > 0.5f)
+            if (contact.normal.y > 0.5f)
             {
                 isGrounded_ = true;
                 return;
@@ -114,40 +119,40 @@ public class Player : MonoBehaviour
     private void MoveInGym(PlayerInputData input)
     {
         Vector2 move = input.move;
-        //‚à‚µ“ü—ÍƒxƒNƒgƒ‹‚ª0ƒxƒNƒgƒ‹‚È‚ç”²‚¯‚é
+        //ã‚‚ã—å…¥åŠ›ãƒ™ã‚¯ãƒˆãƒ«ãŒ0ãƒ™ã‚¯ãƒˆãƒ«ãªã‚‰æŠœã‘ã‚‹
         if (move == Vector2.zero)
         {
             rb_.linearVelocity = Vector3.zero;
             return;
         }
 
-        //…•½–ÊŠî€‚Ì‘O•ûƒxƒNƒgƒ‹
+        //æ°´å¹³é¢åŸºæº–ã®å‰æ–¹ãƒ™ã‚¯ãƒˆãƒ«
         Vector3 forward = Vector3.forward;
         forward.y = 0.0f;
         forward.Normalize();
 
-        //‚·•½–ÊŠî€‚Ì‰E•ûŒüƒxƒNƒgƒ‹‚ğì‚é
+        //ã™å¹³é¢åŸºæº–ã®å³æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã‚’ä½œã‚‹
         Vector3 right = Vector3.right;
         right.y = 0.0f;
         right.Normalize();
 
-        //•ûŒüƒxƒNƒgƒ‹‚ğì‚é
+        //æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã‚’ä½œã‚‹
         Vector3 moveDirection = (right * move.x + forward * move.y);
 
-        //“ü—Í•ûŒü‚ğŒü‚­ƒNƒH[ƒ^ƒjƒIƒ“ì¬
+        //å…¥åŠ›æ–¹å‘ã‚’å‘ãã‚¯ã‚©ãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³ä½œæˆ
         Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
 
-        //Œ»İ‚ÌŒü‚«‚©‚ç–Ú•W‚ÖƒXƒ€[ƒY‚É‰ñ“]
+        //ç¾åœ¨ã®å‘ãã‹ã‚‰ç›®æ¨™ã¸ã‚¹ãƒ ãƒ¼ã‚ºã«å›è»¢
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, ROTATE_SPEED * Time.deltaTime);
 
-        //Rigidbody‚É‘¬“x‚ğİ’è
+        //Rigidbodyã«é€Ÿåº¦ã‚’è¨­å®š
         rb_.linearVelocity = moveDirection * MOVE_SPEED;
     }
 
     private void MoveInBattle(PlayerInputData input)
     {
         Vector2 move = input.move;
-        //‚à‚µ“ü—ÍƒxƒNƒgƒ‹‚ª0ƒxƒNƒgƒ‹‚È‚ç”²‚¯‚é
+        //ã‚‚ã—å…¥åŠ›ãƒ™ã‚¯ãƒˆãƒ«ãŒ0ãƒ™ã‚¯ãƒˆãƒ«ãªã‚‰æŠœã‘ã‚‹
         Vector3 vel = Vector3.zero;
         if (move == Vector2.zero)
         {
@@ -156,20 +161,20 @@ public class Player : MonoBehaviour
             return;
         }
 
-        //…•½–ÊŠî€‚Ì‘O•ûƒxƒNƒgƒ‹
+        //æ°´å¹³é¢åŸºæº–ã®å‰æ–¹ãƒ™ã‚¯ãƒˆãƒ«
         Vector3 forward = transform.forward;
         forward.y = 0.0f;
         forward.Normalize();
 
-        //‚·•½–ÊŠî€‚Ì‰E•ûŒüƒxƒNƒgƒ‹‚ğì‚é
+        //ã™å¹³é¢åŸºæº–ã®å³æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã‚’ä½œã‚‹
         Vector3 right = transform.right;
         right.y = 0.0f;
         right.Normalize();
 
-        //•ûŒüƒxƒNƒgƒ‹‚ğì‚é
+        //æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã‚’ä½œã‚‹
         Vector3 moveDirection = (right * move.x + forward * move.y);
 
-        //Rigidbody‚É‘¬“x‚ğİ’è
+        //Rigidbodyã«é€Ÿåº¦ã‚’è¨­å®š
         vel = moveDirection * MOVE_SPEED * battleStatus_.moveSpeed;
         vel.y = rb_.linearVelocity.y;
         rb_.linearVelocity = vel;
@@ -181,7 +186,7 @@ public class Player : MonoBehaviour
         if (raw.sqrMagnitude < 0.0001f) return;
 
         Vector2 deltaAngle = Vector2.zero;
-        if(controlScheme_ == "Keyboard&Mouse")
+        if (controlScheme_ == "Keyboard&Mouse")
         {
             deltaAngle = raw * MOUSE_SENSITIVITY;
         }
@@ -197,9 +202,9 @@ public class Player : MonoBehaviour
 
     private void Training(PlayerInputData input)
     {
-        //‚à‚µƒCƒ“ƒ^ƒ‰ƒNƒg‚ª1‰ñ‚à‰Ÿ‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Î”²‚¯‚é
+        //ã‚‚ã—ã‚¤ãƒ³ã‚¿ãƒ©ã‚¯ãƒˆãŒ1å›ã‚‚æŠ¼ã•ã‚Œã¦ã„ãªã‘ã‚Œã°æŠœã‘ã‚‹
         if (input.interact <= 0) return;
-        //‚à‚µg—p‚Å‚«‚é‹ØƒgƒŒŠí‹ï‚ª‚È‚¯‚ê‚Î”²‚¯‚é
+        //ã‚‚ã—ä½¿ç”¨ã§ãã‚‹ç­‹ãƒˆãƒ¬å™¨å…·ãŒãªã‘ã‚Œã°æŠœã‘ã‚‹
         if (trainingTool_ == null)
         {
             input.interact = 0;
@@ -211,35 +216,45 @@ public class Player : MonoBehaviour
         trainingTool_.ExecuteTraining(ref data);
         trainingData_ = data;
 
-        Debug.Log("‹ØƒgƒŒ!!");
-        Debug.Log($"UŒ‚—ÍF{trainingData_.attackPowerCount}");
-        Debug.Log($"UŒ‚‘¬“xF{trainingData_.attackSpeedCount}");
-        Debug.Log($"ˆÚ“®‘¬“xF{trainingData_.moveSpeedCount}");
-        Debug.Log($"ƒWƒƒƒ“ƒv—ÍF{trainingData_.jumpForceCount}");
-        Debug.Log($"HPF{trainingData_.hpCount}");
+        Debug.Log("ç­‹ãƒˆãƒ¬!!");
+        Debug.Log($"æ”»æ’ƒåŠ›ï¼š{trainingData_.attackPowerCount}");
+        Debug.Log($"æ”»æ’ƒé€Ÿåº¦ï¼š{trainingData_.attackSpeedCount}");
+        Debug.Log($"ç§»å‹•é€Ÿåº¦ï¼š{trainingData_.moveSpeedCount}");
+        Debug.Log($"ã‚¸ãƒ£ãƒ³ãƒ—åŠ›ï¼š{trainingData_.jumpForceCount}");
+        Debug.Log($"HPï¼š{trainingData_.hpCount}");
     }
 
     private void Attack(PlayerInputData input)
     {
 
-        //‚à‚µUŒ‚‚ª‰Ÿ‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Î”²‚¯‚é
+        //ã‚‚ã—æ”»æ’ƒãŒæŠ¼ã•ã‚Œã¦ã„ãªã‘ã‚Œã°æŠœã‘ã‚‹
         if (!input.isAttack) return;
 
+        //ã‚‚ã—æ”»æ’ƒä¸­ãªã‚‰æŠœã‘ã‚‹
+        if (isAttacking_) return;
+
+        Debug.Log("æ”»æ’ƒå®Ÿè¡Œ");
+
+        //ToDoï¼šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æ”»æ’ƒé€Ÿåº¦ã«å¿œã˜ã¦é€Ÿåº¦ã‚’å¤‰æ›´ã—ã¦å†ç”Ÿ
+        //ToDoï¼šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§æ”»æ’ƒåˆ¤å®š
+        //ToDoï¼šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®çµ‚äº†ã§ãƒ•ãƒ©ã‚°ã‚’æˆ»ã™
+
+        isAttacking_ = true;
         input.isAttack = false;
     }
 
     private void Jump(PlayerInputData input)
     {
-        //‚à‚µƒWƒƒƒ“ƒv‚ª‰Ÿ‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Î”²‚¯‚é
+        //ã‚‚ã—ã‚¸ãƒ£ãƒ³ãƒ—ãŒæŠ¼ã•ã‚Œã¦ã„ãªã‘ã‚Œã°æŠœã‘ã‚‹
         if (!input.isJump) return;
-        //‚à‚µ’n–Ê‚ÉG‚ê‚Ä‚¢‚È‚¯‚ê‚Î”²‚¯‚é
+        //ã‚‚ã—åœ°é¢ã«è§¦ã‚Œã¦ã„ãªã‘ã‚Œã°æŠœã‘ã‚‹
         if (!isGrounded_)
         {
             input.isJump = false;
             return;
         }
 
-        Debug.Log("ƒWƒƒƒ“ƒvÀs");
+        Debug.Log("ã‚¸ãƒ£ãƒ³ãƒ—å®Ÿè¡Œ");
 
         input.isJump = false;
         Vector3 vel = rb_.linearVelocity;
@@ -249,13 +264,13 @@ public class Player : MonoBehaviour
 
     private void UpdateHealth()
     {
-        int maxHp = health_.maxHp + trainingData_.hpCount;
+        int maxHp = health_.maxHp + battleStatus_.hp;
         health_.SetMaxHp(maxHp);
     }
 
     private void ChangeGymMode()
     {
-        //ƒWƒ€—p‚ÌƒRƒ“ƒgƒ[ƒ‰[‚Ì—LŒø‰»
+        //ã‚¸ãƒ ç”¨ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®æœ‰åŠ¹åŒ–
         gymController_.enabled = true;
         battleController_.enabled = false;
         controller_ = gymController_;
@@ -266,17 +281,18 @@ public class Player : MonoBehaviour
 
     private void ChangeBattleMode()
     {
-        //í“¬—p‚ÌƒRƒ“ƒgƒ[ƒ‰[‚Ì—LŒø‰»
+        //æˆ¦é—˜ç”¨ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®æœ‰åŠ¹åŒ–
         gymController_.enabled = false;
         battleController_.enabled = true;
         controller_ = battleController_;
 
-        //ƒAƒNƒVƒ‡ƒ“ƒ}ƒbƒv‚ÌØ‚è‘Ö‚¦
+        //ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãƒãƒƒãƒ—ã®åˆ‡ã‚Šæ›¿ãˆ
         playerinput_.SwitchCurrentActionMap("Battle");
 
-        //í“¬—pƒXƒe[ƒ^ƒX‚ğŒvZ
+        //æˆ¦é—˜ç”¨ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’è¨ˆç®—
         battleStatus_.CalculateBattleStatus(trainingData_);
-        //‘Ì—Í‚ğXV
+        ClampMinBattleStatus();
+        //ä½“åŠ›ã‚’æ›´æ–°
         UpdateHealth();
 
         playerMode_ = PlayerMode.BATTLE;
@@ -296,4 +312,13 @@ public class Player : MonoBehaviour
         }
     }
 
+    private void ClampMinBattleStatus()
+    {
+        //æˆ¦é—˜ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’ä¸‹é™å€¤ã«ã‚¯ãƒ©ãƒ³ãƒ—
+        if (battleStatus_.attackPower < MIN_BATTLE_STATUS.attackPower) battleStatus_.attackPower = MIN_BATTLE_STATUS.attackPower;
+        if(battleStatus_.attackSpeed < MIN_BATTLE_STATUS.attackSpeed) battleStatus_.attackSpeed = MIN_BATTLE_STATUS.attackSpeed;
+        if (battleStatus_.moveSpeed < MIN_BATTLE_STATUS.moveSpeed) battleStatus_.moveSpeed = MIN_BATTLE_STATUS.moveSpeed;
+        if (battleStatus_.jumpForce < MIN_BATTLE_STATUS.jumpForce) battleStatus_.jumpForce = MIN_BATTLE_STATUS.jumpForce;
+        if (battleStatus_.hp < MIN_BATTLE_STATUS.hp) battleStatus_.hp = MIN_BATTLE_STATUS.hp;
+    }
 }
