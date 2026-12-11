@@ -372,6 +372,8 @@ public class Player : MonoBehaviour
         DisableAttackHitbox();
 
         animationController_.FinishAction();
+
+        Debug.Log("攻撃終了");
     }
 
     public void EnableAttackHitbox()
@@ -388,6 +390,7 @@ public class Player : MonoBehaviour
         if (hitbox_ != null)
         {
             hitbox_.SetActive(false);
+            Debug.Log("攻撃判定OFF");
         }
     }
 
