@@ -450,7 +450,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TpsCameraController
   offset_: {x: 0, y: 2, z: -3}
   lookAtOffset_: {x: 0, y: 0.5, z: 0}
-  smoothSpeed_: 12
+  smoothSpeed_: 20
   pitchSpeed_: 120
   minPitch_: -30
   maxPitch_: 45
@@ -1545,7 +1545,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TpsCameraController
   offset_: {x: 0, y: 2, z: -3}
   lookAtOffset_: {x: 0, y: 0.5, z: 0}
-  smoothSpeed_: 12
+  smoothSpeed_: 20
   pitchSpeed_: 120
   minPitch_: -30
   maxPitch_: 45
@@ -2996,7 +2996,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9ec0b43c0ba9742b9a5cf3d8fe9537, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaySceneManager
-  GYM_DURATION_: 0
+  GYM_DURATION_: 20
   gymObject_: {fileID: 387904968}
   BATTLE_DURATION_: 50
   battleObject_: {fileID: 1309416314}

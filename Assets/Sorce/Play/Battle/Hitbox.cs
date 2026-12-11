@@ -4,8 +4,8 @@ public class Hitbox : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        Player player = other.GetComponent<Player>();
-        Health health = other.GetComponent<Health>();
+        Player player = other.GetComponentInParent<Player>();
+        Health health = other.GetComponentInParent<Health>();
         if (health != null && player != null)
         {
             health.TakeDamage(player.battleStatus_.attackPower);

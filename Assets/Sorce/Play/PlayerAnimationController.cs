@@ -10,9 +10,8 @@ public class PlayerAnimationController : MonoBehaviour
     [SerializeField] private float jumpSpeed_ = 1.0f;
     [SerializeField] private float trainingSpeed_ = 1.0f;
 
-    [Header("移動アニメーションのクロスフェード時間")]
-    [SerializeField] private float moveCrosFade_ = 0.1f;
-
+    [Header("ジャンプ判定のY速度閾値")]
+    [SerializeField] private float jumpVelocityThreshold_ = 0.1f;
 
     private static readonly int HashIdle = Animator.StringToHash("Idle");
     private static readonly int HashWalk = Animator.StringToHash("Walk");
@@ -22,6 +21,8 @@ public class PlayerAnimationController : MonoBehaviour
     private static readonly int HashRightRun = Animator.StringToHash("RightRun");
     private static readonly int HashAttack = Animator.StringToHash("Attack");
     private static readonly int HashJump = Animator.StringToHash("Jump");
+    private static readonly int HashJumpUp = Animator.StringToHash("JumpUp");
+    private static readonly int HashJumpDown = Animator.StringToHash("JumpDown");
     private static readonly int HashTraining = Animator.StringToHash("Training");
 
     private static readonly int HashMoveSpeed = Animator.StringToHash("MoveSpeed");
@@ -31,6 +32,7 @@ public class PlayerAnimationController : MonoBehaviour
 
     private bool isActionLocked_ = false;
     private int currentMoveHash_ = HashIdle;
+    private bool wasAirborne_ = false;
 
     private void Awake()
     {
@@ -43,7 +45,7 @@ public class PlayerAnimationController : MonoBehaviour
         ApplyAllSpeeds();
     }
 
-    public void UpdateMove(Vector2 move, bool isRun)
+    public void UpdateMove(Vector2 move,bool isJumping, bool isRun)
     {
         if (animator_ == null) return;
         if(isActionLocked_) return;
@@ -53,7 +55,12 @@ public class PlayerAnimationController : MonoBehaviour
 
         int targetHash;
 
-        if (!hasInput)
+        if(isJumping)
+        {
+            //targetHash = HashJump;
+            return;
+        }
+        else if (!hasInput)
         {
             targetHash = HashIdle;
         }
@@ -102,16 +109,25 @@ public class PlayerAnimationController : MonoBehaviour
         animator_.SetTrigger(HashAttack);
     }
 
-    public void TriggerJump()
+    public void TriggerJumpUp()
     {
         if (animator_ == null) return;
         isActionLocked_ = true;
-        animator_.SetTrigger(HashJump);
+        animator_.SetTrigger(HashJumpUp);
+    }
+
+    public void TriggerJumpDown()
+    {
+        if (animator_ == null) return;
+        if (isActionLocked_) return;
+        isActionLocked_ = true;
+        animator_.SetTrigger(HashJumpDown);
     }
 
     public void TriggerTraining()
     {
         if (animator_ == null) return;
+        if (isActionLocked_) return;
         isActionLocked_ = true;
         animator_.SetTrigger(HashTraining);
     }
@@ -132,7 +148,7 @@ public class PlayerAnimationController : MonoBehaviour
     {
         if(animator_ == null) return;
 
-        animator_.SetFloat(HashMoveSpeed, 1.0f);
+        animator_.SetFloat(HashMoveSpeed, moveSpeed_);
         animator_.SetFloat(HashAttackSpeed, attackSpeed_);
         animator_.SetFloat(HashJumpSpeed, jumpSpeed_);
         animator_.SetFloat(HashTrainingSpeed, trainingSpeed_);

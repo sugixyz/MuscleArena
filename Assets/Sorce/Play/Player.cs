@@ -56,6 +56,8 @@ public class Player : MonoBehaviour
     public TpsCameraController cameraController_;
     //攻撃中かどうかのフラグ
     private bool isAttacking_ = false;
+    //筋トレ中かどうかのフラグ
+    private bool isTraining_ = false;
     //アニメーションコントローラー
     private PlayerAnimationController animationController_;
 
@@ -110,6 +112,10 @@ public class Player : MonoBehaviour
         {
             if (contact.normal.y > 0.5f)
             {
+                if(!isGrounded_)
+                {
+                    animationController_.TriggerJumpDown();
+                }
                 isGrounded_ = true;
                 return;
             }
@@ -125,12 +131,14 @@ public class Player : MonoBehaviour
 
     private void MoveInGym(PlayerInputData input)
     {
+        if (isTraining_) return;
+
         Vector2 move = input.move;
         //もし入力ベクトルが0ベクトルなら抜ける
         if (move == Vector2.zero)
         {
             rb_.linearVelocity = Vector3.zero;
-            animationController_.UpdateMove(Vector2.zero, false);
+            animationController_.UpdateMove(Vector2.zero, !isGrounded_, false);
             return;
         }
 
@@ -139,7 +147,7 @@ public class Player : MonoBehaviour
         forward.y = 0.0f;
         forward.Normalize();
 
-        //す平面基準の右方向ベクトルを作る
+        //水平面基準の右方向ベクトルを作る
         Vector3 right = Vector3.right;
         right.y = 0.0f;
         right.Normalize();
@@ -156,7 +164,7 @@ public class Player : MonoBehaviour
         //Rigidbodyに速度を設定
         rb_.linearVelocity = moveDirection * MOVE_SPEED;
 
-        animationController_.UpdateMove(new Vector2(1, 1), false);
+        animationController_.UpdateMove(new Vector2(1, 1), !isGrounded_, false);
     }
 
     private void MoveInBattle(PlayerInputData input)
@@ -168,7 +176,7 @@ public class Player : MonoBehaviour
         {
             vel.y = rb_.linearVelocity.y;
             rb_.linearVelocity = vel;
-            animationController_.UpdateMove(Vector2.zero, false);
+            animationController_.UpdateMove(Vector2.zero, !isGrounded_, false);
             return;
         }
 
@@ -190,7 +198,8 @@ public class Player : MonoBehaviour
         vel.y = rb_.linearVelocity.y;
         rb_.linearVelocity = vel;
 
-        animationController_.UpdateMove(move, true);
+        animationController_.UpdateMove(move, !isGrounded_, true);
+        animationController_.SetMoveSpeed(battleStatus_.moveSpeed);
     }
 
     private void Rotate(PlayerInputData input)
@@ -214,19 +223,25 @@ public class Player : MonoBehaviour
 
     private void Training(PlayerInputData input)
     {
-        //もしインタラクトが1回も押されていなければ抜ける
-        if (input.interact <= 0) return;
         //もし使用できる筋トレ器具がなければ抜ける
         if (trainingTool_ == null)
         {
             input.interact = 0;
             return;
         }
+        //もしインタラクトが1回も押されていなければ抜ける
+        if (input.interact <= 0)
+        {
+            //isTraining_ = false;
+            return;
+        }
+
 
         input.interact--;
         TrainingParamData data = trainingData_;
         trainingTool_.ExecuteTraining(ref data);
         trainingData_ = data;
+        //isTraining_ = true;
 
         Debug.Log("筋トレ!!");
         Debug.Log($"攻撃力：{trainingData_.attackPowerCount}");
@@ -249,6 +264,7 @@ public class Player : MonoBehaviour
         //ToDo：アニメーションのフレームで攻撃判定
         //ToDo：アニメーションの終了でフラグを戻す
         animationController_.TriggerAttack();
+        animationController_.SetAttackSpeed(battleStatus_.attackSpeed);
 
         isAttacking_ = true;
         input.isAttack = false;
@@ -264,8 +280,10 @@ public class Player : MonoBehaviour
             input.isJump = false;
             return;
         }
+        if (isAttacking_) return;
 
         Debug.Log("ジャンプ実行");
+        animationController_.TriggerJumpUp();
 
         input.isJump = false;
         Vector3 vel = rb_.linearVelocity;
@@ -371,5 +389,11 @@ public class Player : MonoBehaviour
         {
             hitbox_.SetActive(false);
         }
+    }
+
+    public void FinishTraining()
+    {
+        isTraining_ = false;
+        animationController_.FinishAction();
     }
 }
