@@ -26,6 +26,9 @@ public class Player : MonoBehaviour
     [Header("各戦闘ステータスの最低値")]
     [SerializeField] private BattleStatus MIN_BATTLE_STATUS;
 
+    [Header("攻撃用のコライダー")]
+    [SerializeField] private GameObject hitbox_;
+
 
     //プレイヤーID
     public int playerId_;
@@ -53,6 +56,8 @@ public class Player : MonoBehaviour
     public TpsCameraController cameraController_;
     //攻撃中かどうかのフラグ
     private bool isAttacking_ = false;
+    //アニメーションコントローラー
+    private PlayerAnimationController animationController_;
 
     private void Start()
     {
@@ -60,6 +65,8 @@ public class Player : MonoBehaviour
 
         rb_ = GetComponent<Rigidbody>();
         health_ = GetComponent<Health>();
+
+        animationController_ = GetComponent<PlayerAnimationController>();
 
         GameEventManager.Instance.OnSpawnPlayer.Invoke(this);
     }
@@ -123,6 +130,7 @@ public class Player : MonoBehaviour
         if (move == Vector2.zero)
         {
             rb_.linearVelocity = Vector3.zero;
+            animationController_.UpdateMove(Vector2.zero, false);
             return;
         }
 
@@ -147,6 +155,8 @@ public class Player : MonoBehaviour
 
         //Rigidbodyに速度を設定
         rb_.linearVelocity = moveDirection * MOVE_SPEED;
+
+        animationController_.UpdateMove(new Vector2(1, 1), false);
     }
 
     private void MoveInBattle(PlayerInputData input)
@@ -158,6 +168,7 @@ public class Player : MonoBehaviour
         {
             vel.y = rb_.linearVelocity.y;
             rb_.linearVelocity = vel;
+            animationController_.UpdateMove(Vector2.zero, false);
             return;
         }
 
@@ -178,6 +189,8 @@ public class Player : MonoBehaviour
         vel = moveDirection * MOVE_SPEED * battleStatus_.moveSpeed;
         vel.y = rb_.linearVelocity.y;
         rb_.linearVelocity = vel;
+
+        animationController_.UpdateMove(move, true);
     }
 
     private void Rotate(PlayerInputData input)
@@ -193,7 +206,6 @@ public class Player : MonoBehaviour
         else
         {
             deltaAngle = raw * STICK_SENSITIVITY * Time.deltaTime;
-            Debug.Log($"{controlScheme_}");
         }
 
         transform.Rotate(Vector3.up, deltaAngle.x, Space.World);
@@ -233,11 +245,10 @@ public class Player : MonoBehaviour
         //もし攻撃中なら抜ける
         if (isAttacking_) return;
 
-        Debug.Log("攻撃実行");
-
         //ToDo：アニメーションを攻撃速度に応じて速度を変更して再生
         //ToDo：アニメーションのフレームで攻撃判定
         //ToDo：アニメーションの終了でフラグを戻す
+        animationController_.TriggerAttack();
 
         isAttacking_ = true;
         input.isAttack = false;
@@ -315,10 +326,50 @@ public class Player : MonoBehaviour
     private void ClampMinBattleStatus()
     {
         //戦闘ステータスを下限値にクランプ
-        if (battleStatus_.attackPower < MIN_BATTLE_STATUS.attackPower) battleStatus_.attackPower = MIN_BATTLE_STATUS.attackPower;
-        if(battleStatus_.attackSpeed < MIN_BATTLE_STATUS.attackSpeed) battleStatus_.attackSpeed = MIN_BATTLE_STATUS.attackSpeed;
-        if (battleStatus_.moveSpeed < MIN_BATTLE_STATUS.moveSpeed) battleStatus_.moveSpeed = MIN_BATTLE_STATUS.moveSpeed;
-        if (battleStatus_.jumpForce < MIN_BATTLE_STATUS.jumpForce) battleStatus_.jumpForce = MIN_BATTLE_STATUS.jumpForce;
-        if (battleStatus_.hp < MIN_BATTLE_STATUS.hp) battleStatus_.hp = MIN_BATTLE_STATUS.hp;
+        if (battleStatus_.attackPower + ATTACK_POWER < MIN_BATTLE_STATUS.attackPower)
+        {
+            battleStatus_.attackPower = MIN_BATTLE_STATUS.attackPower - ATTACK_POWER;
+        }
+        if (battleStatus_.attackSpeed < MIN_BATTLE_STATUS.attackSpeed)
+        {
+            battleStatus_.attackSpeed = MIN_BATTLE_STATUS.attackSpeed;
+        }
+        if (battleStatus_.moveSpeed < MIN_BATTLE_STATUS.moveSpeed)
+        {
+            battleStatus_.moveSpeed = MIN_BATTLE_STATUS.moveSpeed;
+        }
+        if (battleStatus_.jumpForce < MIN_BATTLE_STATUS.jumpForce)
+        {
+            battleStatus_.jumpForce = MIN_BATTLE_STATUS.jumpForce;
+        }
+        if (battleStatus_.hp + health_.maxHp < MIN_BATTLE_STATUS.hp)
+        {
+            battleStatus_.hp = MIN_BATTLE_STATUS.hp - health_.maxHp;
+        }
+    }
+
+    public void FinishAttack()
+    {
+        isAttacking_ = false;
+        DisableAttackHitbox();
+
+        animationController_.FinishAction();
+    }
+
+    public void EnableAttackHitbox()
+    {
+        if (hitbox_ != null)
+        {
+            hitbox_.SetActive(true);
+            Debug.Log("攻撃判定ON");
+        }
+    }
+
+    public void DisableAttackHitbox()
+    {
+        if (hitbox_ != null)
+        {
+            hitbox_.SetActive(false);
+        }
     }
 }
