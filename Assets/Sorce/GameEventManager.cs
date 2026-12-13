@@ -1,12 +1,14 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 public class GameEventManager : MonoBehaviour
 {
     public static GameEventManager Instance { get; private set; }
 
-    //ƒvƒŒƒCƒ„[¶¬‚ÉŒÄ‚Î‚ê‚éƒCƒxƒ“ƒg
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ç”Ÿæˆæ™‚ã«å‘¼ã°ã‚Œã‚‹ã‚¤ãƒ™ãƒ³ãƒˆ
     public Action<Player> OnSpawnPlayer;
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ­»äº¡æ™‚ã«å‘¼ã°ã‚Œã‚‹ã‚¤ãƒ™ãƒ³ãƒˆ
+    public Action OnDeathPlayer;
 
     private void Awake()
     {

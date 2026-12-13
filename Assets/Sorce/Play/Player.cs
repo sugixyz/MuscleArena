@@ -51,7 +51,7 @@ public class Player : MonoBehaviour
     //地面に触れているかどうか
     private bool isGrounded_ = true;
     //体力
-    private Health health_;
+    public Health health_ { get; private set; }
     //プレイヤーのカメラ
     public TpsCameraController cameraController_;
     //攻撃中かどうかのフラグ
@@ -89,6 +89,11 @@ public class Player : MonoBehaviour
                 Attack(input);
                 Jump(input);
                 break;
+        }
+
+        if (health_.IsDead())
+        {
+            GameEventManager.Instance.OnDeathPlayer.Invoke();
         }
     }
 
@@ -346,7 +351,7 @@ public class Player : MonoBehaviour
         //戦闘ステータスを下限値にクランプ
         if (battleStatus_.attackPower + ATTACK_POWER < MIN_BATTLE_STATUS.attackPower)
         {
-            battleStatus_.attackPower = MIN_BATTLE_STATUS.attackPower - ATTACK_POWER;
+            battleStatus_.attackPower = MIN_BATTLE_STATUS.attackPower;
         }
         if (battleStatus_.attackSpeed < MIN_BATTLE_STATUS.attackSpeed)
         {
@@ -362,7 +367,7 @@ public class Player : MonoBehaviour
         }
         if (battleStatus_.hp + health_.maxHp < MIN_BATTLE_STATUS.hp)
         {
-            battleStatus_.hp = MIN_BATTLE_STATUS.hp - health_.maxHp;
+            battleStatus_.hp = MIN_BATTLE_STATUS.hp;
         }
     }
 

@@ -1,8 +1,8 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [Header("Šî‘b‘Ì—Í")]
+    [Header("åŸºç¤Žä½“åŠ›")]
     [SerializeField] private int BASE_HP = 100;
 
     public int maxHp { get; private set; }
@@ -18,6 +18,7 @@ public class Health : MonoBehaviour
     {
         currentHp -= damage;
         currentHp = Mathf.Clamp(currentHp, 0, maxHp);
+
     }
 
     public void Heal(int amount)
@@ -41,5 +42,10 @@ public class Health : MonoBehaviour
     {
         maxHp = _maxHp;
         ResetHealth();
+    }
+
+    public float GetHpRate()
+    {
+        return currentHp / maxHp;
     }
 }

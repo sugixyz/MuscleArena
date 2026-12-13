@@ -1,17 +1,17 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class PlaySceneManager : MonoBehaviour
 {
-    [Header("ƒWƒ€")]
+    [Header("ã‚¸ãƒ ")]
     [SerializeField] private float GYM_DURATION_ = 60.0f;
     [SerializeField] private GameObject gymObject_;
 
-    [Header("í“¬‚ÌŒp‘±ŽžŠÔ")]
+    [Header("æˆ¦é—˜ã®ç¶™ç¶šæ™‚é–“")]
     [SerializeField] private float BATTLE_DURATION_ = 60.0f;
     [SerializeField] private GameObject battleObject_;
 
-    [Header("ƒ^ƒCƒ}[")]
+    [Header("ã‚¿ã‚¤ãƒžãƒ¼")]
     [SerializeField] private PhaseTimer timer_;
 
     public PlayerMode playerMode_;
@@ -22,12 +22,14 @@ public class PlaySceneManager : MonoBehaviour
     {
         timer_.OnTimerFinished += TimerFinished;
         GameEventManager.Instance.OnSpawnPlayer += SpawnPlayer;
+        GameEventManager.Instance.OnDeathPlayer += FinishGame;
     }
 
     private void OnDisable()
     {
         timer_.OnTimerFinished -= TimerFinished;
         GameEventManager.Instance.OnSpawnPlayer -= SpawnPlayer;
+        GameEventManager.Instance.OnDeathPlayer -= FinishGame;
     }
 
     void Start()
@@ -40,9 +42,56 @@ public class PlaySceneManager : MonoBehaviour
         timer_.StartTimer(GYM_DURATION_);
     }
 
+    private void Update()
+    {
+
+    }
+
     private void SpawnPlayer(Player player)
     {
         players.Add(player);
+    }
+
+    public void FinishGame()
+    {
+        Player p1 = null;
+        Player p2 = null;
+
+        foreach (Player player in players)
+        {
+            if (player.playerId_ == 1)
+            {
+                p1 = player;
+            }
+            else if (player.playerId_ == 2)
+            {
+                p2 = player;
+            }
+        }
+
+        if (p1 == null && p2 == null)
+        {
+            Debug.LogWarning("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒ2ä½“ã„ã¾ã›ã‚“");
+            return;
+        }
+
+        if(p1.health_.GetHpRate() == p2.health_.GetHpRate())
+        {
+            MatchResultHolder.matchResultData.winner = 0;
+        }
+        else if (p1.health_.GetHpRate() > p2.health_.GetHpRate())
+        {
+            MatchResultHolder.matchResultData.winner = 1;
+        }
+        else
+        {
+            MatchResultHolder.matchResultData.winner = 2;
+        }
+
+        MatchResultHolder.matchResultData.p1TrainingData = p1.trainingData_;
+        MatchResultHolder.matchResultData.p2TrainingData = p2.trainingData_;
+
+        GameFlowManager.Instance.NextPhase();
     }
 
     private void TimerFinished()
@@ -53,7 +102,7 @@ public class PlaySceneManager : MonoBehaviour
                 ChangeBattleMode();
                 break;
             case PlayerMode.BATTLE:
-                GameFlowManager.Instance.NextPhase();
+                FinishGame();
                 break;
         }
     }

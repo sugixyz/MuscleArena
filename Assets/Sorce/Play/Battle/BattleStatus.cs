@@ -1,22 +1,22 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 [Serializable]
 public struct BattleStatus
 {
-    public int attackPower;   // UŒ‚—ÍiÀ”’lj
-    public float attackSpeed;   //UŒ‚‘¬“xiŠ„‡’lj
-    public float moveSpeed;     //ˆÚ“®‘¬“xiŠ„‡’lj
-    public float jumpForce;     //ƒWƒƒƒ“ƒv—ÍiŠ„‡’lj
-    public int hp;            //‘Ì—ÍiÀ”’lj
+    public int attackPower;   // æ”»æ’ƒåŠ›ï¼ˆå®Ÿæ•°å€¤ï¼‰
+    public float attackSpeed;   //æ”»æ’ƒé€Ÿåº¦ï¼ˆå‰²åˆå€¤ï¼‰
+    public float moveSpeed;     //ç§»å‹•é€Ÿåº¦ï¼ˆå‰²åˆå€¤ï¼‰
+    public float jumpForce;     //ã‚¸ãƒ£ãƒ³ãƒ—åŠ›ï¼ˆå‰²åˆå€¤ï¼‰
+    public int hp;            //ä½“åŠ›ï¼ˆå®Ÿæ•°å€¤ï¼‰
 
     public void CalculateBattleStatus(TrainingParamData trainingData)
     {
-        // ƒgƒŒ[ƒjƒ“ƒOƒf[ƒ^‚ÉŠî‚Ã‚¢‚ÄƒXƒe[ƒ^ƒX‚ğŒvZ
-        attackPower = trainingData.attackPowerCount;                //“ü—Í‰ñ”‚ğÀ”’l‚»‚Ì‚Ü‚Üg—p
-        attackSpeed = trainingData.attackSpeedCount * 0.01f + 1.0f; //“ü—Í‰ñ”‚ğ“‚É•ÏŠ·‚µ‚Äg—p
-        moveSpeed = trainingData.moveSpeedCount * 0.01f + 1.0f;     //“ü—Í‰ñ”‚ğ“‚É•ÏŠ·‚µ‚Äg—p
-        jumpForce = trainingData.jumpForceCount * 0.01f + 1.0f;     //“ü—Í‰ñ”‚ğ“‚É•ÏŠ·‚µ‚Äg—p
-        hp = trainingData.hpCount;                                  //“ü—Í‰ñ”‚ğÀ”’l‚»‚Ì‚Ü‚Üg—p
+        // ãƒˆãƒ¬ãƒ¼ãƒ‹ãƒ³ã‚°ãƒ‡ãƒ¼ã‚¿ã«åŸºã¥ã„ã¦ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’è¨ˆç®—
+        attackPower = trainingData.attackPowerCount;                //å…¥åŠ›å›æ•°ã‚’å®Ÿæ•°å€¤ãã®ã¾ã¾ä½¿ç”¨
+        attackSpeed = trainingData.attackSpeedCount * 0.01f + 1.0f; //å…¥åŠ›å›æ•°ã‚’ï¼…ã«å¤‰æ›ã—ã¦ä½¿ç”¨
+        moveSpeed = trainingData.moveSpeedCount * 0.01f + 1.0f;     //å…¥åŠ›å›æ•°ã‚’ï¼…ã«å¤‰æ›ã—ã¦ä½¿ç”¨
+        jumpForce = trainingData.jumpForceCount * 0.01f + 1.0f;     //å…¥åŠ›å›æ•°ã‚’ï¼…ã«å¤‰æ›ã—ã¦ä½¿ç”¨
+        hp = trainingData.hpCount;                                  //å…¥åŠ›å›æ•°ã‚’å®Ÿæ•°å€¤ãã®ã¾ã¾ä½¿ç”¨
     }
 }

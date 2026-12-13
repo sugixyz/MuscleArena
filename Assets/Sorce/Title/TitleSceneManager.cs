@@ -1,21 +1,21 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 public class TitleSceneManager : MonoBehaviour
 {
-    [Header("”CˆÓ‚ÌƒL[‚ÅƒXƒ^[ƒg‚ğ‹–‰Â‚·‚é‚©‚Ç‚¤‚©")]
-    [SerializeField] private bool allowAnyKetyStart = true;
+    [Header("ä»»æ„ã®ã‚­ãƒ¼ã§ã‚¹ã‚¿ãƒ¼ãƒˆã‚’è¨±å¯ã™ã‚‹ã‹ã©ã†ã‹")]
+    [SerializeField] private bool allowAnyKeyStart = true;
 
-    //‰æ–Ê‘JˆÚ’†‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
+    //ç”»é¢é·ç§»ä¸­ã‹ã©ã†ã‹ã®ãƒ•ãƒ©ã‚°
     private bool isTransitioning = false;
 
     private void Update()
     {
         if (isTransitioning) return;
-        if (!allowAnyKetyStart) return;
+        if (!allowAnyKeyStart) return;
 
-        //ƒL[ƒ{[ƒh‚Ì”CˆÓ‚ÌƒL[‚ª‰Ÿ‚³‚ê‚½‚çŸ‚ÌƒV[ƒ“‚É‘JˆÚ
+        //ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®ä»»æ„ã®ã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸã‚‰æ¬¡ã®ã‚·ãƒ¼ãƒ³ã«é·ç§»
         if (Keyboard.current != null)
         {
             if (Keyboard.current.anyKey.wasPressedThisFrame)
@@ -25,7 +25,7 @@ public class TitleSceneManager : MonoBehaviour
             }
         }
 
-        //ƒQ[ƒ€ƒpƒbƒh‚Ì”CˆÓ‚Ìƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚çŸ‚ÌƒV[ƒ“‚É‘JˆÚ
+        //ã‚²ãƒ¼ãƒ ãƒ‘ãƒƒãƒ‰ã®ä»»æ„ã®ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‚‰æ¬¡ã®ã‚·ãƒ¼ãƒ³ã«é·ç§»
         if(Gamepad.current != null)
         {
             if(Gamepad.current.buttonSouth.wasPressedThisFrame ||
