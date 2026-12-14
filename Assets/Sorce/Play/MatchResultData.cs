@@ -1,13 +1,8 @@
 ﻿using UnityEngine;
 
-public struct MatchResultData
-{
-    public TrainingParamData p1TrainingData;
-    public TrainingParamData p2TrainingData;
-    public int winner;
-}
-
 public static class MatchResultHolder
 {
-    public static MatchResultData matchResultData;
+    public static int winner;
+    public static TrainingParamData p1TrainingData;
+    public static TrainingParamData p2TrainingData;
 }

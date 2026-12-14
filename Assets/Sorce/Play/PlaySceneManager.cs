@@ -11,6 +11,14 @@ public class PlaySceneManager : MonoBehaviour
     [SerializeField] private float BATTLE_DURATION_ = 60.0f;
     [SerializeField] private GameObject battleObject_;
 
+
+    [Header("ジムシーンのスポーン位置")]
+    [SerializeField] private Vector3[] gymSpawnPoints;
+    [Header("戦闘シーンのスポーン位置")]
+    [SerializeField] private Vector3[] battleSpawnPoints;
+    [Header("戦闘シーンのプレイヤーのY軸向き")]
+    [SerializeField] private float[] battleRotateY;
+
     [Header("タイマー")]
     [SerializeField] private PhaseTimer timer_;
 
@@ -50,6 +58,9 @@ public class PlaySceneManager : MonoBehaviour
     private void SpawnPlayer(Player player)
     {
         players.Add(player);
+        // プレイヤーのスポーン位置を決定
+        Vector3 spawnPosition = gymSpawnPoints[player.playerId_ - 1];
+        player.transform.position = spawnPosition;
     }
 
     public void FinishGame()
@@ -77,19 +88,19 @@ public class PlaySceneManager : MonoBehaviour
 
         if(p1.health_.GetHpRate() == p2.health_.GetHpRate())
         {
-            MatchResultHolder.matchResultData.winner = 0;
+            MatchResultHolder.winner = 0;
         }
         else if (p1.health_.GetHpRate() > p2.health_.GetHpRate())
         {
-            MatchResultHolder.matchResultData.winner = 1;
+            MatchResultHolder.winner = 1;
         }
         else
         {
-            MatchResultHolder.matchResultData.winner = 2;
+            MatchResultHolder.winner = 2;
         }
 
-        MatchResultHolder.matchResultData.p1TrainingData = p1.trainingData_;
-        MatchResultHolder.matchResultData.p2TrainingData = p2.trainingData_;
+        MatchResultHolder.p1TrainingData = p1.trainingData_;
+        MatchResultHolder.p2TrainingData = p2.trainingData_;
 
         GameFlowManager.Instance.NextPhase();
     }
@@ -114,6 +125,13 @@ public class PlaySceneManager : MonoBehaviour
             if (player == null) continue;
 
             player.SwitchMode(PlayerMode.BATTLE);
+
+            Vector3 spawnPosition = battleSpawnPoints[player.playerId_ - 1];
+            float rotateY = battleRotateY[player.playerId_ - 1];
+            Quaternion rotY = Quaternion.AngleAxis(rotateY, Vector3.up);
+
+            player.transform.position = spawnPosition;
+            player.transform.localRotation = rotY;
         }
 
         playerMode_ = PlayerMode.BATTLE;

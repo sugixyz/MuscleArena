@@ -10,8 +10,6 @@ public class PlayerAnimationController : MonoBehaviour
     [SerializeField] private float jumpSpeed_ = 1.0f;
     [SerializeField] private float trainingSpeed_ = 1.0f;
 
-    [Header("ジャンプ判定のY速度閾値")]
-    [SerializeField] private float jumpVelocityThreshold_ = 0.1f;
 
     private static readonly int HashIdle = Animator.StringToHash("Idle");
     private static readonly int HashWalk = Animator.StringToHash("Walk");
@@ -32,7 +30,6 @@ public class PlayerAnimationController : MonoBehaviour
 
     private bool isActionLocked_ = false;
     private int currentMoveHash_ = HashIdle;
-    private bool wasAirborne_ = false;
 
     private void Awake()
     {

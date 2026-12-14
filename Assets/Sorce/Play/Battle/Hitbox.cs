@@ -9,6 +9,8 @@ public class Hitbox : MonoBehaviour
         if (health != null && player != null)
         {
             health.TakeDamage(player.battleStatus_.attackPower);
+
+            Debug.Log($"攻撃ヒット：{player.battleStatus_.attackPower}");
         }
     }
 }

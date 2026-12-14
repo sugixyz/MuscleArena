@@ -579,9 +579,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawner
   playerPrefab: {fileID: 5458981897611899255, guid: 52e71e9076467ce4daf1cbc197c2c771, type: 3}
-  spawnPoints:
-  - {x: -2, y: 0, z: 0}
-  - {x: 2, y: 0, z: 0}
   tpsCameras:
   - {fileID: 825631463}
   - {fileID: 36325052}
@@ -2998,8 +2995,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlaySceneManager
   GYM_DURATION_: 5
   gymObject_: {fileID: 387904968}
-  BATTLE_DURATION_: 5
+  BATTLE_DURATION_: 20
   battleObject_: {fileID: 1309416314}
+  gymSpawnPoints:
+  - {x: -2, y: 0, z: 0}
+  - {x: 2, y: 0, z: 0}
+  battleSpawnPoints:
+  - {x: 0, y: 0, z: -2}
+  - {x: 0, y: 0, z: 2}
+  battleRotateY:
+  - 0
+  - 180
   timer_: {fileID: 11843205}
   playerMode_: 0
 --- !u!4 &1926068075

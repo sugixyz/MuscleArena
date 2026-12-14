@@ -269,7 +269,7 @@ public class Player : MonoBehaviour
         //ToDo：アニメーションのフレームで攻撃判定
         //ToDo：アニメーションの終了でフラグを戻す
         animationController_.TriggerAttack();
-        animationController_.SetAttackSpeed(battleStatus_.attackSpeed);
+        animationController_.SetAttackSpeed(ATTACK_SPEED * battleStatus_.attackSpeed);
 
         isAttacking_ = true;
         input.isAttack = false;
@@ -296,12 +296,6 @@ public class Player : MonoBehaviour
         rb_.linearVelocity = vel;
     }
 
-    private void UpdateHealth()
-    {
-        int maxHp = health_.maxHp + battleStatus_.hp;
-        health_.SetMaxHp(maxHp);
-    }
-
     private void ChangeGymMode()
     {
         //ジム用のコントローラーの有効化
@@ -325,9 +319,8 @@ public class Player : MonoBehaviour
 
         //戦闘用ステータスを計算
         battleStatus_.CalculateBattleStatus(trainingData_);
+        AddBaseStatus();
         ClampMinBattleStatus();
-        //体力を更新
-        UpdateHealth();
 
         playerMode_ = PlayerMode.BATTLE;
         return;
@@ -346,10 +339,19 @@ public class Player : MonoBehaviour
         }
     }
 
+    private void AddBaseStatus()
+    {
+        battleStatus_.attackPower += ATTACK_POWER;
+        //battleStatus_.attackSpeed *= ATTACK_SPEED;
+        //battleStatus_.moveSpeed *= MOVE_SPEED;
+        //battleStatus_.jumpForce *= JUMP_FORCE;
+        battleStatus_.hp += health_.maxHp;
+    }
+
     private void ClampMinBattleStatus()
     {
         //戦闘ステータスを下限値にクランプ
-        if (battleStatus_.attackPower + ATTACK_POWER < MIN_BATTLE_STATUS.attackPower)
+        if (battleStatus_.attackPower < MIN_BATTLE_STATUS.attackPower)
         {
             battleStatus_.attackPower = MIN_BATTLE_STATUS.attackPower;
         }
@@ -365,10 +367,18 @@ public class Player : MonoBehaviour
         {
             battleStatus_.jumpForce = MIN_BATTLE_STATUS.jumpForce;
         }
-        if (battleStatus_.hp + health_.maxHp < MIN_BATTLE_STATUS.hp)
+        if (battleStatus_.hp < MIN_BATTLE_STATUS.hp)
         {
             battleStatus_.hp = MIN_BATTLE_STATUS.hp;
         }
+
+        health_.SetMaxHp(battleStatus_.hp);
+
+        Debug.Log($"{battleStatus_.attackPower}");
+        Debug.Log($"{battleStatus_.attackSpeed}");
+        Debug.Log($"{battleStatus_.moveSpeed}");
+        Debug.Log($"{battleStatus_.jumpForce}");
+        Debug.Log($"{battleStatus_.hp}");
     }
 
     public void FinishAttack()

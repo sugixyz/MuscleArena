@@ -1,17 +1,15 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerSpawner : MonoBehaviour
 {
-    [Header("ƒvƒŒƒCƒ„[‚ÌƒvƒŒƒnƒu")]
+    [Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ—ãƒ¬ãƒãƒ–")]
     [SerializeField] private GameObject playerPrefab;
-    [Header("ƒvƒŒƒCƒ„[‚ÌƒXƒ|[ƒ“ˆÊ’u")]
-    [SerializeField] private Vector3[] spawnPoints;
-    [Header("ƒvƒŒƒCƒ„[‚ÌTPSƒJƒƒ‰")]
+    [Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®TPSã‚«ãƒ¡ãƒ©")]
     [SerializeField] private TpsCameraController[] tpsCameras;
-    [Header("ƒvƒŒƒCƒ„[‚Ì”")]
+    [Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ•°")]
     [SerializeField] private int playerCount = 2;
-    [Header("ƒvƒŒƒCƒ„[‚Ì‰ŠúƒAƒNƒVƒ‡ƒ“ƒ}ƒbƒv")]
+    [Header("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆæœŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãƒãƒƒãƒ—")]
     [SerializeField] private string initialActionMap = "Gym";
 
     [SerializeField] private PlayerModelSpawner playerModelSpawner;
@@ -20,9 +18,9 @@ public class PlayerSpawner : MonoBehaviour
     {
         int playerIndex = 1;
 
-        //Ú‘±‚³‚ê‚Ä‚¢‚éƒQ[ƒ€ƒpƒbƒh‚ğæ“¾
+        //æ¥ç¶šã•ã‚Œã¦ã„ã‚‹ã‚²ãƒ¼ãƒ ãƒ‘ãƒƒãƒ‰ã‚’å–å¾—
         int gamepadCount = Gamepad.all.Count;
-        //ƒQ[ƒ€ƒpƒbƒh‚Ì”‚¾‚¯ƒvƒŒƒCƒ„[‚ğƒXƒ|[ƒ“
+        //ã‚²ãƒ¼ãƒ ãƒ‘ãƒƒãƒ‰ã®æ•°ã ã‘ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ã‚¹ãƒãƒ¼ãƒ³
         for(int i = 0; i < gamepadCount; i++)
         {
             InputDevice device = Gamepad.all[i];
@@ -31,7 +29,7 @@ public class PlayerSpawner : MonoBehaviour
             if(playerIndex > playerCount) return;
         }
 
-        //‚Ü‚¾ƒXƒ|[ƒ“‚µ‚Ä‚¢‚È‚¢ƒvƒŒƒCƒ„[‚ª‚¢‚éê‡‚ÍAƒL[ƒ{[ƒh•ƒ}ƒEƒX‚ğŠ„‚è“–‚Ä‚é
+        //ã¾ã ã‚¹ãƒãƒ¼ãƒ³ã—ã¦ã„ãªã„ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã„ã‚‹å ´åˆã¯ã€ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ï¼†ãƒã‚¦ã‚¹ã‚’å‰²ã‚Šå½“ã¦ã‚‹
         if (Keyboard.current != null)
         {
             InputDevice device = Keyboard.current;
@@ -42,22 +40,20 @@ public class PlayerSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[‚ğƒXƒ|[ƒ“‚³‚¹‚é
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ã‚¹ãƒãƒ¼ãƒ³ã•ã›ã‚‹
     /// </summary>
-    /// <param name="id">ƒvƒŒƒCƒ„[‚ÌID</param>
-    /// <param name="device">Š„‚è“–‚Ä‚½‚¢“ü—ÍƒfƒoƒCƒX</param>
-    /// <param name="controlScheme">ƒRƒ“ƒgƒ[ƒ‹ƒXƒL[ƒ€</param>
+    /// <param name="id">ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ID</param>
+    /// <param name="device">å‰²ã‚Šå½“ã¦ãŸã„å…¥åŠ›ãƒ‡ãƒã‚¤ã‚¹</param>
+    /// <param name="controlScheme">ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«ã‚¹ã‚­ãƒ¼ãƒ </param>
     private void SpawnPlayer(int id,InputDevice device,string controlScheme)
     {
-        // ƒvƒŒƒCƒ„[‚ÌƒXƒ|[ƒ“ˆÊ’u‚ğŒˆ’è
-        Vector3 spawnPosition = spawnPoints[id - 1];
-        // ƒvƒŒƒCƒ„[‚ğƒXƒ|[ƒ“
-        GameObject player = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
-        // ƒvƒŒƒCƒ„[‚Ìƒ‚ƒfƒ‹‚ğİ’è
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ã‚¹ãƒãƒ¼ãƒ³
+        GameObject player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity);
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ¢ãƒ‡ãƒ«ã‚’è¨­å®š
         player.GetComponent<PlayerModelSpawner>().ApplyModel(id - 1);
-        // ƒvƒŒƒCƒ„[‚Ì–¼‘O‚ğİ’è
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åå‰ã‚’è¨­å®š
         player.name = $"Player{id}";
-        //ƒvƒŒƒCƒ„[‚Ìİ’è
+        //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¨­å®š
         Player pl = player.GetComponent<Player>();
         if (pl != null)
         {
@@ -66,21 +62,21 @@ public class PlayerSpawner : MonoBehaviour
             tpsCameras[id - 1].SetTarget(pl.transform);
         }
 
-        // ƒvƒŒƒCƒ„[‚Ì“ü—ÍƒfƒoƒCƒX‚ğİ’è
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å…¥åŠ›ãƒ‡ãƒã‚¤ã‚¹ã‚’è¨­å®š
         PlayerInput playerInput = player.GetComponent<PlayerInput>();
         if(playerInput != null)
         {
             if (controlScheme == "Keyboard&Mouse")
             {
-                // ƒvƒŒƒCƒ„[‚ÌƒfƒoƒCƒXEƒRƒ“ƒgƒ[ƒ‹ƒXƒL[ƒ€‚ğİ’è
+                // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ‡ãƒã‚¤ã‚¹ãƒ»ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«ã‚¹ã‚­ãƒ¼ãƒ ã‚’è¨­å®š
                 playerInput.SwitchCurrentControlScheme(controlScheme, device, Mouse.current);
             }
             else
             {
-                // ƒvƒŒƒCƒ„[‚ÌƒfƒoƒCƒXEƒRƒ“ƒgƒ[ƒ‹ƒXƒL[ƒ€‚ğİ’è
+                // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ‡ãƒã‚¤ã‚¹ãƒ»ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«ã‚¹ã‚­ãƒ¼ãƒ ã‚’è¨­å®š
                 playerInput.SwitchCurrentControlScheme(controlScheme, device);
             }
-            // ƒvƒŒƒCƒ„[‚Ì‰ŠúƒAƒNƒVƒ‡ƒ“ƒ}ƒbƒv‚ğİ’è
+            // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆæœŸã‚¢ã‚¯ã‚·ãƒ§ãƒ³ãƒãƒƒãƒ—ã‚’è¨­å®š
             playerInput.SwitchCurrentActionMap(initialActionMap);
             pl.playerinput_ = playerInput;
             pl.controlScheme_ = controlScheme;
