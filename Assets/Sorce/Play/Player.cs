@@ -1,4 +1,5 @@
 ﻿using Unity.VisualScripting;
+using UnityEditor.MemoryProfiler;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -50,6 +51,7 @@ public class Player : MonoBehaviour
     public string controlScheme_;
     //地面に触れているかどうか
     private bool isGrounded_ = true;
+    private float pendingYawDelta_;
     //体力
     public Health health_ { get; private set; }
     //プレイヤーのカメラ
@@ -94,6 +96,16 @@ public class Player : MonoBehaviour
         if (health_.IsDead())
         {
             GameEventManager.Instance.OnDeathPlayer.Invoke();
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (Mathf.Abs(pendingYawDelta_) > 0.0001f)
+        {
+            Quaternion targetRot = rb_.rotation * Quaternion.Euler(0.0f, pendingYawDelta_, 0.0f);
+            rb_.MoveRotation(targetRot);
+            pendingYawDelta_ = 0.0f;
         }
     }
 
@@ -222,7 +234,8 @@ public class Player : MonoBehaviour
             deltaAngle = raw * STICK_SENSITIVITY * Time.deltaTime;
         }
 
-        transform.Rotate(Vector3.up, deltaAngle.x, Space.World);
+        pendingYawDelta_ += deltaAngle.x;
+
         cameraController_.AddPitch(-deltaAngle.y);
     }
 

@@ -2993,7 +2993,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9ec0b43c0ba9742b9a5cf3d8fe9537, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaySceneManager
-  GYM_DURATION_: 5
+  GYM_DURATION_: 15
   gymObject_: {fileID: 387904968}
   BATTLE_DURATION_: 20
   battleObject_: {fileID: 1309416314}

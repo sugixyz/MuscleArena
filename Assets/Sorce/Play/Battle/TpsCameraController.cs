@@ -1,20 +1,19 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
-public class TpsCameraController   : MonoBehaviour
+public class TpsCameraController : MonoBehaviour
 {
-    [Header("ƒ^[ƒQƒbƒg‚©‚ç‚ÌƒIƒtƒZƒbƒg")]
+    [Header("ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‹ã‚‰ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆ")]
     [SerializeField] private Vector3 offset_ = new(0.0f, 3.0f, -5.0f);
-    [Header("ƒ^[ƒQƒbƒg‚©‚ç‚Ì‹üƒIƒtƒZƒbƒg")]
+    [Header("ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‹ã‚‰ã®è¦–ç·šã‚ªãƒ•ã‚»ãƒƒãƒˆ")]
     [SerializeField] private Vector3 lookAtOffset_ = new(0.0f, 1.0f, 0.0f);
-    [Header("’ÇÕƒXƒs[ƒh")]
-    [SerializeField] private float smoothSpeed_ = 12.0f;
+    [Header("è¿½è·¡ã‚¹ãƒ”ãƒ¼ãƒ‰")]
+    [SerializeField] private float smoothSpeed_ = 18.0f;
 
-    [Header("ã‰º‰ñ“]iX²jİ’è")]
+    [Header("ä¸Šä¸‹å›è»¢ï¼ˆXè»¸ï¼‰è¨­å®š")]
     [SerializeField] private float pitchSpeed_ = 120.0f;
     [SerializeField] private float minPitch_ = -30.0f;
     [SerializeField] private float maxPitch_ = 60.0f;
 
-    //’ÇÕ‘ÎÛ
     private Transform followTarget_;
     private float pitch_ = 10.0f;
 
@@ -33,17 +32,17 @@ public class TpsCameraController   : MonoBehaviour
     {
         if (followTarget_ == null) return;
 
-        float yawAngle = followTarget_.eulerAngles.y;
+        // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®Yå›è»¢ã«åˆã‚ã›ã¦å¾Œã‚ã¸å›ã‚Šè¾¼ã¿ã€ä¸Šä¸‹è§’åº¦ï¼ˆXè»¸ï¼‰ã‚’è¶³ã™
+        Quaternion yawRot = Quaternion.Euler(0.0f, followTarget_.eulerAngles.y, 0.0f);
+        Quaternion orbitRot = yawRot * Quaternion.Euler(pitch_, 0.0f, 0.0f);
 
-        //ƒ^[ƒQƒbƒg‚ÌŒã‚ë‚ÉˆÚ“®
-        Quaternion orbitRotation = Quaternion.Euler(pitch_, yawAngle, 0.0f);
-        Vector3 desiredPos = followTarget_.position + orbitRotation * offset_;
+        Vector3 desiredPos = followTarget_.position + orbitRot * offset_;
 
         transform.position = Vector3.Lerp(
             transform.position,
             desiredPos,
-            smoothSpeed_ * Time.deltaTime
-         );
+            1.0f - Mathf.Exp(-smoothSpeed_ * Time.deltaTime)
+        );
 
         transform.LookAt(followTarget_.position + lookAtOffset_);
     }

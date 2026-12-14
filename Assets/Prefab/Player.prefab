@@ -67,8 +67,8 @@ MonoBehaviour:
   MIN_BATTLE_STATUS:
     attackPower: 2
     attackSpeed: 0.2
-    moveSpeed: 1
-    jumpForce: 1
+    moveSpeed: 0.2
+    jumpForce: 0.2
     hp: 10
   hitbox_: {fileID: 6474396850445595066}
   playerId_: 0
@@ -237,7 +237,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &-244637409325648788
@@ -333,7 +333,6 @@ MonoBehaviour:
   attackSpeed_: 1
   jumpSpeed_: 1
   trainingSpeed_: 1
-  jumpVelocityThreshold_: 0.1
 --- !u!1 &5712825053974968436
 GameObject:
   m_ObjectHideFlags: 0
