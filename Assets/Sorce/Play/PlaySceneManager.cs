@@ -53,6 +53,7 @@ public class PlaySceneManager : MonoBehaviour
         timer_.StartTimer(GYM_DURATION_);
 
         playUIManager_.SetPhaseLabel("トレーニング時間");
+        playUIManager_.SetPhaseTitle("トレーニング開始");
     }
 
     private void Update()
@@ -116,7 +117,6 @@ public class PlaySceneManager : MonoBehaviour
         {
             case PlayerMode.GYM:
                 ShutterTransition.Instance.TransitionAction(ChangeBattleMode);
-                playUIManager_.SetPhaseLabel("戦闘残り時間");
                 break;
             case PlayerMode.BATTLE:
                 FinishGame();
@@ -146,5 +146,8 @@ public class PlaySceneManager : MonoBehaviour
         battleObject_.SetActive(true);
 
         timer_.StartTimer(BATTLE_DURATION_);
+
+        playUIManager_.SetPhaseLabel("戦闘残り時間");
+        playUIManager_.SetPhaseTitle("戦闘開始");
     }
 }

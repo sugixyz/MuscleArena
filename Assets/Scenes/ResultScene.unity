@@ -2048,7 +2048,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -2173,7 +2173,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -2322,9 +2322,9 @@ SceneRoots:
   - {fileID: 1532467661}
   - {fileID: 1722255524}
   - {fileID: 8079513}
-  - {fileID: 1970944472}
-  - {fileID: 1920758474}
   - {fileID: 816416512}
   - {fileID: 1042006096}
+  - {fileID: 1970944472}
+  - {fileID: 1920758474}
   - {fileID: 446223232}
   - {fileID: 529779969}

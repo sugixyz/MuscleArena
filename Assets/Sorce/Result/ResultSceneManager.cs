@@ -42,5 +42,7 @@ public class ResultSceneManager : MonoBehaviour
         if (isTransitioning) return;
         isTransitioning = true;
         GameFlowManager.Instance.NextPhase();
+
+        Debug.Log("ボタンクリック");
     }
 }
