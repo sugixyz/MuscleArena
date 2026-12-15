@@ -22,6 +22,9 @@ public class PlaySceneManager : MonoBehaviour
     [Header("タイマー")]
     [SerializeField] private PhaseTimer timer_;
 
+    [Header("プレイシーンUIの参照")]
+    [SerializeField] private PlayUIManager playUIManager_;
+
     public PlayerMode playerMode_;
 
     private List<Player> players = new();
@@ -48,6 +51,8 @@ public class PlaySceneManager : MonoBehaviour
         battleObject_.SetActive(false);
 
         timer_.StartTimer(GYM_DURATION_);
+
+        playUIManager_.SetPhaseLabel("トレーニング時間");
     }
 
     private void Update()
@@ -111,6 +116,7 @@ public class PlaySceneManager : MonoBehaviour
         {
             case PlayerMode.GYM:
                 ChangeBattleMode();
+                playUIManager_.SetPhaseLabel("戦闘残り時間");
                 break;
             case PlayerMode.BATTLE:
                 FinishGame();

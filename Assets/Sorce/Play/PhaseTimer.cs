@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Runtime.CompilerServices;
 using System.Xml.Serialization;
 using UnityEngine;
@@ -10,6 +10,7 @@ public class PhaseTimer : MonoBehaviour
     public float remainingTime_ {  get; private set; }
     public bool isRunning_ {  get; private set; }
     private bool hasFinished_;
+    private int prevSeconds_ = 0;
 
     private void Update()
     {
@@ -17,6 +18,14 @@ public class PhaseTimer : MonoBehaviour
         if (hasFinished_) return;
 
         remainingTime_ -= Time.deltaTime;
+
+        int seconds = Mathf.CeilToInt(remainingTime_);
+        if (prevSeconds_ != seconds)
+        {
+            GameEventManager.Instance.OnUpdateTimer.Invoke(seconds);
+            prevSeconds_ = seconds;
+        }
+
         if(remainingTime_ <= 0.0f)
         {
             remainingTime_ = 0.0f;
@@ -24,7 +33,7 @@ public class PhaseTimer : MonoBehaviour
             hasFinished_ = true;
             OnTimerFinished?.Invoke();
 
-            Debug.Log("Žw’èŽžŠÔŒo‰ß");
+            Debug.Log("æŒ‡å®šæ™‚é–“çµŒéŽ");
         }
     }
 
@@ -34,7 +43,9 @@ public class PhaseTimer : MonoBehaviour
         hasFinished_ = false;
         isRunning_ = true;
 
-        Debug.Log("ƒ^ƒCƒ}[ƒXƒ^[ƒg");
+        //prevSeconds_ = (int)seconds;
+
+        Debug.Log("ã‚¿ã‚¤ãƒžãƒ¼ã‚¹ã‚¿ãƒ¼ãƒˆ");
     }
 
     public void StopTimer()
