@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameFlowManager : MonoBehaviour
@@ -24,15 +25,15 @@ public class GameFlowManager : MonoBehaviour
         switch(currentPhase_)
         {
             case GamePhase.TITLE:
-                SceneManager.LoadScene("PlayScene");
+                ShutterTransition.Instance.TransitionToScene("PlayScene");
                 currentPhase_ = GamePhase.PLAY;
                 break;
             case GamePhase.PLAY:
-                SceneManager.LoadScene("ResultScene");
+                ShutterTransition.Instance.TransitionToScene("ResultScene");
                 currentPhase_ = GamePhase.RESULT;
                 break;
             case GamePhase.RESULT:
-                SceneManager.LoadScene("TitleScene");
+                ShutterTransition.Instance.TransitionToScene("TitleScene");
                 currentPhase_ = GamePhase.TITLE;
                 break;
         }

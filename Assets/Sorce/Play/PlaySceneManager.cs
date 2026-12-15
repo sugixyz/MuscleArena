@@ -115,7 +115,7 @@ public class PlaySceneManager : MonoBehaviour
         switch (playerMode_)
         {
             case PlayerMode.GYM:
-                ChangeBattleMode();
+                ShutterTransition.Instance.TransitionAction(ChangeBattleMode);
                 playUIManager_.SetPhaseLabel("戦闘残り時間");
                 break;
             case PlayerMode.BATTLE:
