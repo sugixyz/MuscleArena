@@ -148,8 +148,6 @@ public class Player : MonoBehaviour
 
     private void MoveInGym(PlayerInputData input)
     {
-        if (isTraining_) return;
-
         Vector2 move = input.move;
         //もし入力ベクトルが0ベクトルなら抜ける
         if (move == Vector2.zero)
@@ -158,6 +156,8 @@ public class Player : MonoBehaviour
             animationController_.UpdateMove(Vector2.zero, !isGrounded_, false);
             return;
         }
+
+        isTraining_ = false;
 
         //水平面基準の前方ベクトル
         Vector3 forward = Vector3.forward;
@@ -254,12 +254,16 @@ public class Player : MonoBehaviour
             return;
         }
 
-
         input.interact--;
         TrainingParamData data = trainingData_;
         trainingTool_.ExecuteTraining(ref data);
         trainingData_ = data;
-        //isTraining_ = true;
+
+        if(!isTraining_)
+        {
+            animationController_.TriggerTraining(trainingTool_.name_);
+            isTraining_ = true;
+        }
 
         Debug.Log("筋トレ!!");
         Debug.Log($"攻撃力：{trainingData_.attackPowerCount}");

@@ -21,7 +21,11 @@ public class PlayerAnimationController : MonoBehaviour
     private static readonly int HashJump = Animator.StringToHash("Jump");
     private static readonly int HashJumpUp = Animator.StringToHash("JumpUp");
     private static readonly int HashJumpDown = Animator.StringToHash("JumpDown");
-    private static readonly int HashTraining = Animator.StringToHash("Training");
+    private static readonly int HashSquat = Animator.StringToHash("Squat");
+    private static readonly int HashRunning = Animator.StringToHash("Running");
+    private static readonly int HashProtein = Animator.StringToHash("Protein");
+    private static readonly int HashBoxing = Animator.StringToHash("Boxing");
+    private static readonly int HashDumbbell = Animator.StringToHash("Dumbbell");
 
     private static readonly int HashMoveSpeed = Animator.StringToHash("MoveSpeed");
     private static readonly int HashAttackSpeed = Animator.StringToHash("AttackSpeed");
@@ -121,12 +125,35 @@ public class PlayerAnimationController : MonoBehaviour
         animator_.SetTrigger(HashJumpDown);
     }
 
-    public void TriggerTraining()
+    public void TriggerTraining(string trainingName)
     {
         if (animator_ == null) return;
         if (isActionLocked_) return;
-        isActionLocked_ = true;
-        animator_.SetTrigger(HashTraining);
+        //isActionLocked_ = true;
+
+        switch(trainingName)
+        {
+            case "スクワット":
+                animator_.SetTrigger(HashSquat);
+                Debug.Log("スクワット再生");
+                break;
+            case "ランニングマシーン":
+                animator_.SetTrigger(HashRunning);
+                Debug.Log("ランニングマシーン再生");
+                break;
+            case "プロテイン":
+                animator_.SetTrigger(HashProtein);
+                Debug.Log("プロテイン再生");
+                break;
+            case "サンドバッグ":
+                animator_.SetTrigger(HashBoxing);
+                Debug.Log("サンドバッグ再生");
+                break;
+            case "ダンベル":
+                animator_.SetTrigger(HashDumbbell);
+                Debug.Log("ダンベル再生");
+                break;
+        }
     }
 
     public void FinishAction()
