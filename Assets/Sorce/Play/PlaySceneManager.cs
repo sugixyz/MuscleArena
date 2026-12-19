@@ -34,6 +34,9 @@ public class PlaySceneManager : MonoBehaviour
         timer_.OnTimerFinished += TimerFinished;
         GameEventManager.Instance.OnSpawnPlayer += SpawnPlayer;
         GameEventManager.Instance.OnDeathPlayer += FinishGame;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void OnDisable()
@@ -41,6 +44,9 @@ public class PlaySceneManager : MonoBehaviour
         timer_.OnTimerFinished -= TimerFinished;
         GameEventManager.Instance.OnSpawnPlayer -= SpawnPlayer;
         GameEventManager.Instance.OnDeathPlayer -= FinishGame;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     void Start()

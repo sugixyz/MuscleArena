@@ -8,10 +8,19 @@ public class Health : MonoBehaviour
     public int maxHp { get; private set; }
     public int currentHp { get; private set; }
 
+    private Player owner;
+
     private void Awake()
     {
         maxHp = BASE_HP;
-        ResetHealth();
+        currentHp = maxHp;
+
+        owner = GetComponent<Player>();
+
+        if (owner == null)
+        {
+            Debug.Log("プレイヤーを取得できませんでした");
+        }
     }
 
     public void TakeDamage(int damage)
@@ -19,12 +28,17 @@ public class Health : MonoBehaviour
         currentHp -= damage;
         currentHp = Mathf.Clamp(currentHp, 0, maxHp);
 
+        int playerId = owner.playerId_;
+        GameEventManager.Instance.OnUpdateHpUI(currentHp, playerId);
     }
 
     public void Heal(int amount)
     {
         currentHp += amount;
         currentHp = Mathf.Clamp(currentHp, 0, maxHp);
+
+        int playerId = owner.playerId_;
+        GameEventManager.Instance.OnUpdateHpUI(currentHp, playerId);
     }
 
     public bool IsDead()
@@ -36,6 +50,9 @@ public class Health : MonoBehaviour
     public void ResetHealth()
     {
         currentHp = maxHp;
+
+        int playerId = owner.playerId_;
+        GameEventManager.Instance.OnSetHpUI(maxHp, currentHp, playerId);
     }
 
     public void SetMaxHp(int _maxHp)
@@ -46,6 +63,6 @@ public class Health : MonoBehaviour
 
     public float GetHpRate()
     {
-        return currentHp / maxHp;
+        return currentHp / (maxHp * 1.0f);
     }
 }

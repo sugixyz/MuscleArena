@@ -1,6 +1,7 @@
 ﻿using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayUIManager : MonoBehaviour
 {
@@ -22,6 +23,12 @@ public class PlayUIManager : MonoBehaviour
     [SerializeField] private GameObject statObject2_;
     [SerializeField] private TextMeshProUGUI stat2_;
 
+    [Header("HPバー")]
+    [SerializeField] private GameObject hpObject1_;
+    [SerializeField] private Slider hp1_;
+    [SerializeField] private GameObject hpObject2_;
+    [SerializeField] private Slider hp2_;
+
     [Header("タイトルを閉じるまでの時間")]
     [SerializeField] private float closeTime = 1.0f;
 
@@ -32,6 +39,8 @@ public class PlayUIManager : MonoBehaviour
         GameEventManager.Instance.OnUpdateTimer += UpdateTimerUI;
         GameEventManager.Instance.OnUpdateTrainingStat += UpdateTrainingStat;
         GameEventManager.Instance.OnCloseTrainingStat += CloseTrainingStat;
+        GameEventManager.Instance.OnSetHpUI += SetHpUI;
+        GameEventManager.Instance.OnUpdateHpUI += UpdateHpUI;
     }
 
     private void OnDisable()
@@ -39,6 +48,8 @@ public class PlayUIManager : MonoBehaviour
         GameEventManager.Instance.OnUpdateTimer -= UpdateTimerUI;
         GameEventManager.Instance.OnUpdateTrainingStat -= UpdateTrainingStat;
         GameEventManager.Instance.OnCloseTrainingStat -= CloseTrainingStat;
+        GameEventManager.Instance.OnSetHpUI -= SetHpUI;
+        GameEventManager.Instance.OnUpdateHpUI -= UpdateHpUI;
     }
 
     private void Start()
@@ -48,6 +59,9 @@ public class PlayUIManager : MonoBehaviour
 
         if (statObject1_ != null) statObject1_.SetActive(false);
         if (statObject2_ != null) statObject2_.SetActive(false);
+
+        if (hpObject1_ != null) hpObject1_.SetActive(false);
+        if (hpObject2_ != null) hpObject2_.SetActive(false);
     }
 
     private void Update()
@@ -108,6 +122,42 @@ public class PlayUIManager : MonoBehaviour
                 break;
             case 2:
                 if (statObject2_ != null) statObject2_.SetActive(false);
+                break;
+        }
+    }
+
+    private void SetHpUI(float currentHp,float maxHp,int id)
+    {
+        switch(id)
+        {
+            case 1:
+                if (hp1_ == null) return;
+                if (hpObject1_ != null) hpObject1_.SetActive(true);
+                hp1_.minValue = 0.0f;
+                hp1_.maxValue = maxHp;
+                hp1_.value = currentHp;
+                break;
+            case 2:
+                if (hp2_ == null) return;
+                if (hpObject2_ != null) hpObject2_.SetActive(true);
+                hp2_.minValue = 0.0f;
+                hp2_.maxValue = maxHp;
+                hp2_.value = currentHp;
+                break;
+        }
+    }
+
+    private void UpdateHpUI(float currentHp,int id)
+    {
+        switch(id)
+        {
+            case 1:
+                if (hp1_ == null) return;
+                hp1_.value = currentHp;
+                break;
+            case 2:
+                if (hp2_ == null) return;
+                hp2_.value = currentHp;
                 break;
         }
     }

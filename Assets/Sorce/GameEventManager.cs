@@ -15,6 +15,10 @@ public class GameEventManager : MonoBehaviour
     public Action<string, int> OnUpdateTrainingStat;
     //トレーニングの効果表示を消す時に呼ばれるイベント
     public Action<int> OnCloseTrainingStat;
+    //HPの初期化時に呼ぶイベント
+    public Action<float, float, int> OnSetHpUI;
+    //HPの更新時に呼ばれるイベント
+    public Action<float, int> OnUpdateHpUI;
 
     private void Awake()
     {
