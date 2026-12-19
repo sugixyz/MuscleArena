@@ -115,11 +115,14 @@ public class Player : MonoBehaviour
         if (tool == null) return;
 
         trainingTool_ = tool;
+        string text = trainingTool_.GetTrainingText();
+        GameEventManager.Instance.OnUpdateTrainingStat(text, this.playerId_);
     }
 
     private void OnTriggerExit(Collider other)
     {
         trainingTool_ = null;
+        GameEventManager.Instance.OnCloseTrainingStat(this.playerId_);
     }
 
     private void OnCollisionStay(Collision collision)

@@ -3,7 +3,12 @@ guid: f36a38727445f8a438a51281981e225f
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hex dumbbell 10Kg
+    second: {fileID: 2100000, guid: e5dee8dae7c47624591fd94b5a087870, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

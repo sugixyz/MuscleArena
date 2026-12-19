@@ -11,6 +11,10 @@ public class GameEventManager : MonoBehaviour
     public Action OnDeathPlayer;
     //タイマーが更新された時に呼ばれるイベント（1秒毎）
     public Action<int> OnUpdateTimer;
+    //トレーニングの効果を更新するときに呼ばれるイベント
+    public Action<string, int> OnUpdateTrainingStat;
+    //トレーニングの効果表示を消す時に呼ばれるイベント
+    public Action<int> OnCloseTrainingStat;
 
     private void Awake()
     {

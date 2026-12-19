@@ -149,5 +149,7 @@ public class PlaySceneManager : MonoBehaviour
 
         playUIManager_.SetPhaseLabel("戦闘残り時間");
         playUIManager_.SetPhaseTitle("戦闘開始");
+        playUIManager_.CloseTrainingStat(1);
+        playUIManager_.CloseTrainingStat(2);
     }
 }

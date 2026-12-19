@@ -16,6 +16,12 @@ public class PlayUIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI title1_;
     [SerializeField] private TextMeshProUGUI title2_;
 
+    [Header("トレーニングの効果")]
+    [SerializeField] private GameObject statObject1_;
+    [SerializeField] private TextMeshProUGUI stat1_;
+    [SerializeField] private GameObject statObject2_;
+    [SerializeField] private TextMeshProUGUI stat2_;
+
     [Header("タイトルを閉じるまでの時間")]
     [SerializeField] private float closeTime = 1.0f;
 
@@ -24,17 +30,24 @@ public class PlayUIManager : MonoBehaviour
     private void OnEnable()
     {
         GameEventManager.Instance.OnUpdateTimer += UpdateTimerUI;
+        GameEventManager.Instance.OnUpdateTrainingStat += UpdateTrainingStat;
+        GameEventManager.Instance.OnCloseTrainingStat += CloseTrainingStat;
     }
 
     private void OnDisable()
     {
         GameEventManager.Instance.OnUpdateTimer -= UpdateTimerUI;
+        GameEventManager.Instance.OnUpdateTrainingStat -= UpdateTrainingStat;
+        GameEventManager.Instance.OnCloseTrainingStat -= CloseTrainingStat;
     }
 
     private void Start()
     {
         if (title1_ != null) title1_.text = "";
         if (title2_ != null) title2_.text = "";
+
+        if (statObject1_ != null) statObject1_.SetActive(false);
+        if (statObject2_ != null) statObject2_.SetActive(false);
     }
 
     private void Update()
@@ -69,5 +82,33 @@ public class PlayUIManager : MonoBehaviour
     {
         if (timmer1_ != null) timmer1_.text = seconds.ToString();
         if (timmer2_ != null) timmer2_.text = seconds.ToString();
+    }
+
+    private void UpdateTrainingStat(string text,int id)
+    {
+        switch(id)
+        {
+            case 1:
+                if (statObject1_ != null) statObject1_.SetActive(true);
+                if (stat1_ != null) stat1_.text = text;
+                break;
+            case 2:
+                if (statObject2_ != null) statObject2_.SetActive(true);
+                if (stat2_ != null) stat2_.text = text;
+                break;
+        }
+    }
+
+    public void CloseTrainingStat(int id)
+    {
+        switch (id)
+        {
+            case 1:
+                if (statObject1_ != null) statObject1_.SetActive(false);
+                break;
+            case 2:
+                if (statObject2_ != null) statObject2_.SetActive(false);
+                break;
+        }
     }
 }

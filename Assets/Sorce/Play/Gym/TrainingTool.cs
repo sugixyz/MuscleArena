@@ -1,4 +1,4 @@
-using NUnit.Framework;
+ï»¿using NUnit.Framework;
 using System;
 using UnityEngine;
 using System.Collections.Generic;
@@ -15,18 +15,18 @@ public enum TrainingStatType
 [Serializable]
 public struct StatGainEntry
 {
-    [Tooltip("•ÏX‚·‚éƒpƒ‰ƒ[ƒ^‚Ìí—Ş")]
+    [Tooltip("å¤‰æ›´ã™ã‚‹ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã®ç¨®é¡")]
     public TrainingStatType type;
 
-    [Tooltip("1‰ñ‚ÌƒAƒNƒVƒ‡ƒ“‚Å•Ï‰»‚³‚¹‚éƒ|ƒCƒ“ƒg")]
+    [Tooltip("1å›ã®ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã§å¤‰åŒ–ã•ã›ã‚‹ãƒã‚¤ãƒ³ãƒˆ")]
     public int delta;
 }
 
 public class TrainingTool : MonoBehaviour
 {
-    [Header("Ší‹ï‚Ì–¼‘O")]
+    [Header("å™¨å…·ã®åå‰")]
     [SerializeField] private string toolName_;
-    [Header("ƒgƒŒ[ƒjƒ“ƒOŒø‰Êİ’è")]
+    [Header("ãƒˆãƒ¬ãƒ¼ãƒ‹ãƒ³ã‚°åŠ¹æœè¨­å®š")]
     [SerializeField] private List<StatGainEntry> statGains_ = new List<StatGainEntry>();
 
     public string name_ {  get { return toolName_; } }
@@ -37,5 +37,21 @@ public class TrainingTool : MonoBehaviour
         {
             trainingData.AddStat(entry.type, entry.delta);
         }
+    }
+
+    public string GetTrainingText()
+    {
+        string text = "";
+
+        text += name_;
+
+        foreach(StatGainEntry entry in statGains_)
+        {
+            text += "\n";
+            text += entry.type.ToString();
+            text += entry.delta.ToString();
+        }
+
+        return text;
     }
 }
