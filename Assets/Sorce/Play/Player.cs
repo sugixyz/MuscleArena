@@ -1,6 +1,4 @@
-﻿using Unity.VisualScripting;
-using UnityEditor.MemoryProfiler;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
@@ -130,18 +128,18 @@ public class Player : MonoBehaviour
         //法線の向きが上方向に近い場合は地面に触れているとみなす
         foreach (ContactPoint contact in collision.contacts)
         {
-            if (contact.normal.y > 0.5f)
+            if (contact.normal.y <= 0.5f)
             {
                 if(!isGrounded_)
                 {
                     animationController_.TriggerJumpDown();
                 }
-                isGrounded_ = true;
+                isGrounded_ = false;
                 return;
             }
         }
 
-        isGrounded_ = false;
+        isGrounded_ = true;
     }
 
     private void OnCollisionExit(Collision collision)
