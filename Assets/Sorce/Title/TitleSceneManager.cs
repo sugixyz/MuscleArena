@@ -1,27 +1,23 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
-using UnityEngine.UI;
 
 public class TitleSceneManager : MonoBehaviour
 {
     [Header("任意のキーでスタートを許可するかどうか")]
     [SerializeField] private bool allowAnyKeyStart = true;
 
-    [Header("チュートリアル画像")]
-    //[SerializeField] private Image tutorialImage_;
-    [SerializeField] private GameObject tutorialObject1_;
-    [SerializeField] private GameObject tutorialObject2_;
-
-    //画面遷移中かどうかのフラグ
     private bool isTransitioning = false;
-    //チュートリアル表示してるかどうかのフラグ
     private bool isTutorialShow = false;
+    private TitleUIManager uiManager_;
+
+    public void RegisterUIManager(TitleUIManager uiManager)
+    {
+        uiManager_ = uiManager;
+    }
 
     private void Start()
     {
-        if (tutorialObject1_ != null) tutorialObject1_.SetActive(false);
-        if (tutorialObject2_ != null) tutorialObject2_.SetActive(false);
+        SetTutorialsActive(false);
     }
 
     private void Update()
@@ -29,25 +25,18 @@ public class TitleSceneManager : MonoBehaviour
         if (isTransitioning) return;
         if (!allowAnyKeyStart) return;
 
-        //キーボードの任意のキーが押されたら次のシーンに遷移
-        if (Keyboard.current != null)
+        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
         {
-            if (Keyboard.current.anyKey.wasPressedThisFrame)
-            {
-                OnStaretButtonPressed();
-                return;
-            }
+            OnStaretButtonPressed();
+            return;
         }
 
-        //ゲームパッドの任意のボタンが押されたら次のシーンに遷移
-        if(Gamepad.current != null)
+        if (Gamepad.current != null &&
+            (Gamepad.current.buttonSouth.wasPressedThisFrame ||
+             Gamepad.current.startButton.wasPressedThisFrame))
         {
-            if(Gamepad.current.buttonSouth.wasPressedThisFrame ||
-                Gamepad.current.startButton.wasPressedThisFrame)
-            {
-                OnStaretButtonPressed();
-                return;
-            }
+            OnStaretButtonPressed();
+            return;
         }
     }
 
@@ -57,13 +46,20 @@ public class TitleSceneManager : MonoBehaviour
 
         if (!isTutorialShow)
         {
-            if (tutorialObject1_ != null) tutorialObject1_.SetActive(true);
-            if (tutorialObject2_ != null) tutorialObject2_.SetActive(true);
+            SetTutorialsActive(true);
             isTutorialShow = true;
             return;
         }
 
         isTransitioning = true;
         GameFlowManager.Instance.NextPhase();
+    }
+
+    private void SetTutorialsActive(bool active)
+    {
+        if (uiManager_ != null)
+        {
+            uiManager_.SetTutorialsActive(active);
+        }
     }
 }

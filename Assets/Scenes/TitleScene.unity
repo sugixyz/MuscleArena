@@ -285,8 +285,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8605df822103f648ae34d8abc2c5f37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleUIManager
-  p1startButton: {fileID: 1064541429}
-  p2startButton: {fileID: 1713148033}
+  slots_:
+  - playerId: 1
+    canvas: {fileID: 1741990216}
+    renderCamera: {fileID: 1261323820}
+    startButton: {fileID: 1064541429}
+    tutorialObject: {fileID: 948413610}
+  - playerId: 2
+    canvas: {fileID: 920860987}
+    renderCamera: {fileID: 156519440}
+    startButton: {fileID: 1713148033}
+    tutorialObject: {fileID: 1003506409}
   titleSceneManager: {fileID: 1257615802}
 --- !u!4 &136949626
 Transform:
@@ -1551,8 +1560,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleSceneManager
   allowAnyKeyStart: 1
-  tutorialObject1_: {fileID: 948413610}
-  tutorialObject2_: {fileID: 1003506409}
 --- !u!4 &1257615803
 Transform:
   m_ObjectHideFlags: 0

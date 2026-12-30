@@ -1,54 +1,83 @@
-﻿using TMPro;
-using Unity.VisualScripting;
+﻿using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[Serializable]
+public class PlayerResultSlot
+{
+    [Range(1, 2)] public int playerId = 1;
+    public Canvas canvas;
+    public Camera renderCamera;
+    public Button titleButton;
+    public TMP_Text winnerText;
+    public RadarChartUI p1Chart;
+    public RadarChartUI p2Chart;
+}
+
 public class ResultUIManager : MonoBehaviour
 {
-    [Header("それぞれの遷移ボタン")]
-    [SerializeField] private Button p1startButton;
-    [SerializeField] private Button p2startButton;
-
-    [Header("勝者表示用テキスト")]
-    [SerializeField] private TextMeshProUGUI p1Winner;
-    [SerializeField] private TextMeshProUGUI p2Winner;
+    [Header("1P / 2P スロット")]
+    [SerializeField] private PlayerResultSlot[] slots_ = new PlayerResultSlot[2];
 
     [Header("ResultSceneManagerの参照")]
     [SerializeField] private ResultSceneManager resultSceneManager;
 
+    [Header("チャート管理用の参照")]
+    [SerializeField] private ResultChartPresenter chartPresenter_;
+
     private void Awake()
     {
-        p1startButton.onClick.AddListener(resultSceneManager.OnTitleButtonPressed);
-        p2startButton.onClick.AddListener(resultSceneManager.OnTitleButtonPressed);
+        foreach (var slot in slots_)
+        {
+            if (slot == null) continue;
+
+            if (slot.canvas != null &&
+                slot.renderCamera != null &&
+                slot.canvas.renderMode == RenderMode.ScreenSpaceCamera)
+            {
+                slot.canvas.worldCamera = slot.renderCamera;
+            }
+
+            if (slot.titleButton != null && resultSceneManager != null)
+            {
+                slot.titleButton.onClick.AddListener(resultSceneManager.OnTitleButtonPressed);
+            }
+        }
     }
 
     private void Start()
     {
         ShowWinner();
-    }
-
-    private void Update()
-    {
+        ShowCharts();
     }
 
     private void ShowWinner()
     {
-        int winner = MatchResultHolder.winner;
-
-        switch(winner)
+        string label = MatchResultHolder.winner switch
         {
-            case 0:
-                p1Winner.text = "引き分け";
-                p2Winner.text = "引き分け";
-                break;
-            case 1:
-                p1Winner.text = "1P";
-                p2Winner.text = "1P";
-                break;
-            case 2:
-                p1Winner.text = "2P";
-                p2Winner.text = "2P";
-                break;
+            1 => "1P",
+            2 => "2P",
+            _ => "引き分け"
+        };
+
+        foreach (var slot in slots_)
+        {
+            if (slot != null && slot.winnerText != null)
+            {
+                slot.winnerText.text = label;
+            }
+        }
+    }
+
+    private void ShowCharts()
+    {
+        if (chartPresenter_ == null) return;
+
+        foreach (var slot in slots_)
+        {
+            if (slot == null) continue;
+            chartPresenter_.RefreshPair(slot.p1Chart, slot.p2Chart);
         }
     }
 }
